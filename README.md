@@ -27,8 +27,12 @@ The same zip also works in Claude, under **Plugins > Add > Upload plugin**.
 
 It never sends an email. Read each reply before you send it.
 
-## Optional: Gmail extension
-The `gmail-extension` folder is a separate Chrome extension that checks the open email in one click. It needs a Gemini or Claude API key. See [its instructions](gmail-extension/README.md). Never put an API key in this repository.
+## Gmail extension (works with free ChatGPT, no API key)
+The `gmail-extension` folder is a Chrome extension that reads the open email for you.
+- **Free:** click **Copy for ChatGPT** or **Copy for Claude**, then paste. The email, checklist and instructions are all included.
+- **One click:** add a Gemini or Claude API key and it checks the email inside Gmail.
+
+See [its instructions](gmail-extension/README.md). Never put an API key in this repository.
 
 ## Changing the checklist
 1. Edit `plugins/enquiry-mail/skills/daily-mail-update/SKILL.md`.
