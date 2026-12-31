@@ -1,25 +1,38 @@
-# RFQ Checker for Gmail
+# Enquiry Mail
 
-## Install (each teammate)
-1. Download this folder and keep it somewhere permanent.
-2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose this folder (the one with `manifest.json` in it).
-4. On the settings page, choose Gemini or Claude, paste that service's API key, click **Test connection**, then **Save**. Your checklists are already filled in.
-5. Reload Gmail and pin the extension.
+Checks piling, civil and machinery hiring enquiries against our checklist and suggests a reply asking for anything missing. Works in Claude and ChatGPT.
 
-## Update an existing copy
-Replace the files in the same folder, click the reload arrow on the extension at `chrome://extensions`, then reload Gmail. Your saved settings stay.
+## Claude (any plan, on web or desktop)
+1. Turn on **Settings > Capabilities > Code execution and file creation**.
+2. Open **Plugins > Add > Add marketplace**.
+3. Paste the link to this GitHub page, then add **enquiry-mail**.
+4. To check your inbox, also connect **Gmail** on the Plugins page.
 
-## Which Gemini key to use
-Use a key from a Google project with billing turned on. On the free tier Google can use what you send to improve its products, so it isn't suitable for client emails.
+## ChatGPT Business or Enterprise (an admin does this once)
+1. Open **Admin > Plugins > Add > Import marketplace**.
+2. Paste the link to this GitHub page and approve GitHub access.
+3. Make **enquiry-mail** available to the team.
 
-## Use
-Open an email, click the extension icon, then **Check this email**. Adjust the "Ask" boxes, edit the reply, and click **Insert into Gmail**. It never sends anything.
+## ChatGPT Free, Go, Plus or Pro
+1. Download [daily-mail-update.zip](daily-mail-update.zip). Don't unzip it.
+2. In ChatGPT, open **Plugins**, choose to upload a plugin, and pick the file.
 
-Attachments aren't read automatically. Download them and use **Add files** (PDF, Excel, Word, image, CSV or text).
+If your screen asks for a skill instead of a plugin, upload [SKILL.md](plugins/enquiry-mail/skills/daily-mail-update/SKILL.md) instead. If you see neither option, create a Project and paste the text of SKILL.md into its instructions.
 
-## Share the setup
-Settings > **Export settings** creates a file teammates can import. It leaves out the API key.
+The same zip also works in Claude, under **Plugins > Add > Upload plugin**.
 
-## If Gmail changes
-The extension reads Gmail's page. If it stops finding emails or the reply box, update the selectors at the top of `gmail.js`.
+## How to use it
+- **"Daily mail update"** checks the last 24 hours of mail. Your email must be connected.
+- **"Check this email"**, followed by the pasted email, checks just that one.
+
+It never sends an email. Read each reply before you send it.
+
+## Optional: Gmail extension
+The `gmail-extension` folder is a separate Chrome extension that checks the open email in one click. It needs a Gemini or Claude API key. See [its instructions](gmail-extension/README.md). Never put an API key in this repository.
+
+## Changing the checklist
+1. Edit `plugins/enquiry-mail/skills/daily-mail-update/SKILL.md`.
+2. Raise `version` in `plugins/enquiry-mail/.claude-plugin/plugin.json`.
+3. Zip the `.claude-plugin` and `skills` folders from inside `plugins/enquiry-mail` together, and replace `daily-mail-update.zip`.
+
+The Gmail extension keeps its own copy of the checklist in its settings.
