@@ -1,0 +1,14 @@
+{
+  "name": "enquiry-mail-tools",
+  "description": "Email checking tools for construction enquiries.",
+  "owner": {
+    "name": "Enquiry Mail"
+  },
+  "plugins": [
+    {
+      "name": "enquiry-mail",
+      "source": "./plugins/enquiry-mail",
+      "description": "Checks piling, civil and machinery hiring enquiries against a checklist and suggests a reply."
+    }
+  ]
+}
