@@ -1,4 +1,4 @@
-import { loadSettings, checkEmail, buildReply, blanks, toFileBlock, parseChecklists, askByDefault, serviceFor, keyFor } from "./lib.js";
+import { loadSettings, checkEmail, buildReply, blanks, toFileBlock, parseChecklists, askByDefault, serviceFor, keyFor, chatPrompt } from "./lib.js";
 const $ = (id) => document.getElementById(id);
 const STATES = { missing: "Missing", unclear: "Unclear", in_attachment: "Look in attachment", found: "Found", not_applicable: "Not needed" };
 let tabId = null, current = null, settings = await loadSettings();
@@ -43,7 +43,7 @@ async function follow() {
   }
   $("subject").textContent = head ? head.subject : "No email open";
   $("start").hidden = !head;
-  hint(!head ? message : keyFor(settings) ? "" : `Add your ${serviceFor(settings.model).name} API key in Settings to start.`);
+  hint(!head ? message : keyFor(settings) ? "" : `Checking here needs a ${serviceFor(settings.model).name} API key in Settings. Without one, use the Copy buttons.`);
   $("check").disabled = !!running || !keyFor(settings);
   $("add").disabled = !!running;
 }
@@ -137,6 +137,22 @@ $("check").onclick = async () => {
     running = null; $("cancel").hidden = true; $("check").disabled = $("add").disabled = false; drawFiles();
   }
 };
+async function copyFor(name, url) {
+  try {
+    const email = await ask({ type: "read" });
+    if (!email || email.key !== shownKey) throw new Error("The open email changed. Try again.");
+    const { prompt, attach } = chatPrompt({ settings, email, files, choice: $("choice").value });
+    await navigator.clipboard.writeText(prompt);
+    const notes = [`Copied. In ${name}, press Ctrl+V (Cmd+V on Mac), then Enter.`];
+    if (attach.length) notes.push(`Also attach there: ${attach.join(", ")}.`);
+    if (email.collapsed) notes.push("Some messages in this thread are collapsed and weren't copied.");
+    if (email.truncated) notes.push("This thread is very long, so only the newest part was copied.");
+    status(notes.join(" "), "ok");
+    await chrome.tabs.create({ url });
+  } catch (e) { status(e.message || "Couldn't copy the email. Try again.", "err"); }
+}
+$("toChatGPT").onclick = () => copyFor("ChatGPT", "https://chatgpt.com/");
+$("toClaude").onclick = () => copyFor("Claude", "https://claude.ai/new");
 $("cancel").onclick = () => running?.abort();
 $("add").onclick = () => $("files").click();
 $("files").onchange = async () => {
