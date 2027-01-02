@@ -1,0 +1,2648 @@
+{
+ "about": "Made by evaluation/generate.py. All details are invented.",
+ "scenarios": [
+  {
+   "id": "g001",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 1",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nRetention money: 10%.\nBentonite is in your scope.\nPlease confirm if you need a site office.\nWork is expected to start in March 2027.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.start_date": {
+      "state": "conditional"
+     },
+     "piling.retention": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g002",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 2",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Work will commence from 15 February 2027. RMC will be supplied by us. Location: Salem. Please confirm your acceptance of retention. Ground water table is at 3 m depth. Duration will be approximately 4 months. Qualification criteria: minimum turnover of Rs. 10 crore. Cut-off level: 1.5 m below GL. Payment terms to be discussed later.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.water_level": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "state": "conditional"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.start_date": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g003",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 3",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nLabour accommodation by contractor.\nPolymer will be supplied by us.\nMuck disposal is in your scope.\nSteel will be free issue.\nRetention money: 10%.\nWater and electricity availability will be confirmed later.\nThe site is at Guntur.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.retention": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g004",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 4",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Defect liability period shall be 1 year. Please confirm your acceptance of retention. Power and water in contractor's scope. Pile dia is 500 mm and depth is 30 m. The site is at Hubli. Work is expected to start in March 2027. Qualification criteria: minimum turnover of Rs. 10 crore. Design load on pile: 120 tons.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.diameter_depth": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.start_date": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g005",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 5",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Muck disposal within plant premises by contractor. Reinforcement steel by contractor. Pile dia is 600 mm and depth is 25 m. Completion period will be informed later. Cut-off level: 1.5 m below GL. Polymer will be supplied by us. Payment terms: 10% advance and balance against monthly RA bills. Ground water table is at 3 m depth. The site is at Nellore.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "found": "m1"
+     },
+     "piling.water_level": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.diameter_depth": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g006",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 6",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nSteel will be free issue.\nSite office will be arranged by you.\nMuck disposal is in your scope.\nProject location is Hubli.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_site_office": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g007",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 7",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Bentonite is in your scope. Project location is Rourkela. RMC in your scope. Qualification criteria: minimum turnover of Rs. 10 crore. Muck disposal is in your scope. Steel will be free issue. Pile diameter and depth to be decided.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g008",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 8",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nLoad test is to be done by you.\nPlease confirm your acceptance of retention.\nWe will provide labour camp.\nThe site is at Vapi.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g009",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 9",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nProject location is Jalandhar.\nDLP is 12 months.\nSite office will be arranged by you.\nSteel will be free issue.\nMuck disposal is in your scope.\nDuration will be approximately 8 months.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "state": "conditional"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     },
+     "piling.scope_site_office": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g010",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 10",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nLocation: Jalandhar.\n500 mm diameter piles, 12 m deep.\nKindly mention your payment terms.\nWe will provide labour camp.\nRMC in your scope.\nDesign load on pile: 200 tons.\nCut off level will be confirmed after drawings.\nWater and electricity availability will be confirmed later.\nDefect liability period shall be 1 year.\nCompletion period will be informed later.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.diameter_depth": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g011",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 11",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nWe have received the LOI for this job.\nRMC in your scope.\nPile diameter will be about 500 mm and length about 18 m.\nGround water table is at 3 m depth.\nIs labour accommodation required?\nProject location is Karnal.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.water_level": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.diameter_depth": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g012",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 12",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nCut-off level: 1.5 m below GL.\nPile diameter and depth to be decided.\nReinforcement steel by contractor.\nSafe load capacity is 200 MT per pile.\nDefect liability period shall be 1 year.\nProject location is Salem.\nWork will commence from 15 February 2027.\nPayment will be made within 30 days of RA bill.\nElectricity and water will be provided by us free of cost.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.start_date": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.safe_load": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g013",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 13",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nWater level at site is not known.\nQualification criteria: minimum turnover of Rs. 10 crore.\nElectricity and water will be provided by us free of cost.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g014",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 14",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Polymer will be supplied by us. Please confirm your acceptance of retention. Cut off level will be confirmed after drawings. Steel will be free issue. The site is at Nellore. RMC in your scope.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g015",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 15",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nWater level at site is not known.\nOur steel plant is next to the site.\nQualification criteria: minimum turnover of Rs. 10 crore.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.qualification_criteria": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g016",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 16",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Duration will be approximately 4 months. Payment terms to be discussed later. This is at tender stage. Muck disposal is in your scope. Electricity and water will be provided by us free of cost. Project location is Karnal. We will provide labour camp.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "state": "conditional"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g017",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 17",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Work will commence from 15 February 2027. Defect liability period shall be 1 year. Steel will be free issue. Project location is Vapi. Load test is to be done by you. Electricity and water will be provided by us free of cost. 1000 mm diameter piles, 30 m deep. Payment terms: 10% advance and balance against monthly RA bills.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.start_date": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.diameter_depth": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g018",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 18",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nReinforcement steel by contractor.\nDuration will be approximately 8 months.\nDefect liability period shall be 1 year.\nWe have been awarded this project.\nPolymer will be supplied by us.\nCut off level will be confirmed after drawings.\nQualification criteria: minimum turnover of Rs. 10 crore.\nPlease confirm your acceptance of retention.\nPayment terms: 10% advance and balance against monthly RA bills.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "state": "conditional"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g019",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 19",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nOur steel plant is next to the site.\nRMC will be supplied by us.\nThe work has to be completed within 6 months.\nBentonite is in your scope.\nQualification criteria: minimum turnover of Rs. 10 crore.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g020",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 20",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nThe work has to be completed within 6 months.\nPolymer will be supplied by us.\nDefect liability period shall be 1 year.\nQualification criteria: minimum turnover of Rs. 10 crore.\nProject location is Vapi.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g021",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 21",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Safe load capacity is 60 MT per pile. Muck disposal is in your scope. Cut off level will be confirmed after drawings. Water and electricity availability will be confirmed later. Retention of 5% will be deducted. RMC will be supplied by us. Site office is in our scope. Defect liability period shall be 1 year.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.scope_site_office": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.retention": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g022",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 22",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. We will provide labour camp. Qualification criteria: minimum turnover of Rs. 10 crore. We have been awarded this project. Design load on pile: 200 tons. Water level at site is not known. Site office will be arranged by you. Bentonite is in your scope. Muck disposal within plant premises by contractor. Please confirm your acceptance of retention.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.scope_site_office": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g023",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 23",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nSafe load capacity is 120 MT per pile.\nPolymer will be supplied by us.\nLast date of bid submission is 20 January 2027.\nProject location is Hubli.\nRMC will be supplied by us.\nWater level at site is not known.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g024",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 24",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nLoad test is to be done by you.\nElectricity and water will be provided by us free of cost.\nLocation: Karnal.\nWork is expected to start in March 2027.\nCut-off level: 1.5 m below GL.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.start_date": {
+      "state": "conditional"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g025",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 25",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. The award of work will be confirmed in due course. Water level at site is not known. Electricity and water will be provided by us free of cost. Muck disposal within plant premises by contractor. RMC in your scope. Work is expected to start in March 2027. Is labour accommodation required? Project location is Hubli. 600 mm diameter piles, 12 m deep.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.diameter_depth": {
+      "found": "m1"
+     },
+     "piling.start_date": {
+      "state": "conditional"
+     },
+     "piling.muck_disposal": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g026",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 26",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Site office will be arranged by you. Payment terms: 10% advance and balance against monthly RA bills. The site is at Hubli. Steel will be free issue. Cut-off level: 1.5 m below GL. Retention money: 10%. Defect liability period shall be 1 year. Water level at site is not known.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_site_office": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.retention": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g027",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 27",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nQualification criteria: minimum turnover of Rs. 10 crore.\nLast date of bid submission is 20 January 2027.\nThe site is at Durgapur.\nDefect liability period shall be 1 year.\nWater level at site is not known.\nPayment terms: 10% advance and balance against monthly RA bills.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g028",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 28",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nKindly mention your payment terms.\nQualification criteria: minimum turnover of Rs. 10 crore.\nProject location is Salem.\nSafe load capacity is 200 MT per pile.\nDLP is 12 months.\nWe have received the LOI for this job.\nSteel will be free issue.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g029",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 29",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nGround water table is at 3 m depth.\nPolymer will be supplied by us.\nWe have received the LOI for this job.\nDefect liability period shall be 1 year.\nLoad test is to be done by you.\nLabour accommodation by contractor.\nCut-off level: 1.5 m below GL.\nHow many months will you need to complete the job?\nReinforcement steel by contractor.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.water_level": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g030",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 30",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Water level at site is not known. Work is expected to start in March 2027. Site office will be arranged by you. Labour accommodation by contractor. Muck disposal within plant premises by contractor. Cut off level will be confirmed after drawings. Qualification criteria: minimum turnover of Rs. 10 crore. RMC in your scope.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.start_date": {
+      "state": "conditional"
+     },
+     "piling.scope_site_office": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g031",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 31",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nGround water table is at 3 m depth.\nDuration will be approximately 6 months.\nDefect liability period shall be 1 year.\nLocation: Rourkela.\nIs labour accommodation required?\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.duration": {
+      "state": "conditional"
+     },
+     "piling.water_level": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g032",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 32",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nGround water table is at 3 m depth.\nWe will provide labour camp.\nBentonite is in your scope.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.scope_polymer_bentonite": {
+      "found": "m1"
+     },
+     "piling.water_level": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g033",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 33",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nWe have been awarded this project.\nPlease confirm your acceptance of retention.\nSafe load capacity is 200 MT per pile.\nMuck disposal is in your scope.\nCut-off level: 1.5 m below GL.\nPower and water in contractor's scope.\nHow many months will you need to complete the job?\nThe site is at Jalandhar.\nPayment terms: 10% advance and balance against monthly RA bills.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.safe_load": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.muck_disposal": {
+      "state": "unclear"
+     }
+    }
+   }
+  },
+  {
+   "id": "g034",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 34",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Location: Hubli. RMC in your scope. Defect liability period shall be 1 year. Qualification criteria: minimum turnover of Rs. 10 crore.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.dlp": {
+      "found": "m1"
+     },
+     "piling.qualification_criteria": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g035",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 35",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work. Load test is to be done by you. We will provide labour camp. RMC in your scope. Reinforcement steel by contractor. Power and water in contractor's scope. Location: Durgapur. Cut-off level: 1.5 m below GL. Payment terms: 10% advance and balance against monthly RA bills.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.payment_terms": {
+      "found": "m1"
+     },
+     "piling.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     },
+     "piling.scope_electricity_water": {
+      "found": "m1"
+     },
+     "piling.scope_steel": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g036",
+   "tags": [
+    "piling"
+   ],
+   "subject": "Enquiry 36",
+   "messages": [
+    "Dear Sir,\n\nPlease quote for bored piling work.\nProject location is Karnal.\nCut-off level: 1.5 m below GL.\nWater and electricity availability will be confirmed later.\nThis is at tender stage.\nIs labour accommodation required?\nRMC in your scope.\nOur offer validity requirement is 90 days.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "piling"
+    ],
+    "items": {
+     "piling.location": {
+      "found": "m1"
+     },
+     "piling.client_award": {
+      "found": "m1"
+     },
+     "piling.cut_off_level": {
+      "found": "m1"
+     },
+     "piling.scope_rmc": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g037",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 37",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Start date: 01/03/2027. EMD is not applicable. Power and water in contractor's scope. We will inform the meeting date. Location: Salem. Kindly mention your payment terms. Site office is in our scope. Completion period will be informed later.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_electricity_water": {
+      "found": "m1"
+     },
+     "civil.emd": {
+      "found": "m1"
+     },
+     "civil.start_date": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g038",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 38",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nSite office will be arranged by you.\nWe will inform the meeting date.\nLabour accommodation by contractor.\nThe site is at Salem.\nLast date of bid submission is 20 January 2027.\nPower and water in contractor's scope.\nEMD amount will be advised shortly.\nPayment will be made within 45 days of RA bill.\nOur offer validity requirement is 90 days.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_electricity_water": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.payment_terms": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g039",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 39",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Electricity and water will be provided by us free of cost. Please confirm if you need a site office. We will inform the meeting date. We have been awarded this project. EMD is not applicable. The site is at Jalandhar.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_electricity_water": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.emd": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g040",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 40",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nLocation: Karnal.\nStart date: 01/03/2027.\nWe will provide labour camp.\nSite visit is scheduled on 10 January 2027.\nKindly mention your payment terms.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.start_date": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g041",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 41",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Labour accommodation by contractor. Location: Vapi. Please let us know when you can do a site visit. EMD: Rs. 2,00,000. We have received the LOI for this job.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.emd": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g042",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 42",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Water and electricity availability will be confirmed later. Project location is Ujjain. EMD: Rs. 2,00,000. Payment will be made within 45 days of RA bill. Please confirm if you need a site office. Last date of bid submission is 20 January 2027.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.payment_terms": {
+      "found": "m1"
+     },
+     "civil.emd": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g043",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 43",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nSite visit is scheduled on 10 January 2027.\nPlease confirm if you need a site office.\nWork will commence from 15 February 2027.\nLabour accommodation by contractor.\nPayment will be made within 45 days of RA bill.\nWe have received the LOI for this job.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.start_date": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.payment_terms": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g044",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 44",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Payment will be made within 45 days of RA bill. Please confirm if you need a site office. Pre-bid meeting on 12 January 2027. Labour accommodation by contractor. Start date: 01/03/2027. We have received the LOI for this job.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.payment_terms": {
+      "found": "m1"
+     },
+     "civil.start_date": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.clarity_meeting": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g045",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 45",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Payment terms to be discussed later. Please confirm if you need a site office. Pre-bid meeting on 12 January 2027.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.clarity_meeting": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g046",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 46",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nPre-bid meeting on 12 January 2027.\nLabour accommodation by contractor.\nPlease confirm if you need a site office.\nWe have received the LOI for this job.\nThe site is at Vapi.\nPayment terms to be discussed later.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.clarity_meeting": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g047",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 47",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nDuration will be approximately 4 months.\nPre-bid meeting on 12 January 2027.\nThe site is at Jalandhar.\nWe have received the LOI for this job.\nLabour accommodation by contractor.\nSite office will be arranged by you.\nEMD: Rs. 2,00,000.\nPlease let us know when you can do a site visit.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     },
+     "civil.clarity_meeting": {
+      "found": "m1"
+     },
+     "civil.duration": {
+      "state": "conditional"
+     },
+     "civil.emd": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g048",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 48",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. EMD amount will be advised shortly. Electricity and water will be provided by us free of cost. Duration will be approximately 6 months. Pre-bid meeting on 12 January 2027. Work is expected to start in March 2027. The award of work will be confirmed in due course. Site visit is scheduled on 10 January 2027. Location: Hubli. Site office is in our scope.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     },
+     "civil.duration": {
+      "state": "conditional"
+     },
+     "civil.scope_electricity_water": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     },
+     "civil.clarity_meeting": {
+      "found": "m1"
+     },
+     "civil.start_date": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g049",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 49",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. Site visit is scheduled on 10 January 2027. Water and electricity availability will be confirmed later. Time for completion: 30 days. This is at tender stage. Site office will be arranged by you. Project location is Karnal. EMD amount will be advised shortly. Pre-bid meeting on 12 January 2027.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.duration": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     },
+     "civil.clarity_meeting": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g050",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 50",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nWater and electricity availability will be confirmed later.\nLocation: Karnal.\nThis is at tender stage.\nPayment terms to be discussed later.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g051",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 51",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nProject location is Ujjain.\nPlease let us know when you can do a site visit.\nPower and water in contractor's scope.\nIs labour accommodation required?\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_electricity_water": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g052",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 52",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nCompletion period will be informed later.\nWater and electricity availability will be confirmed later.\nEMD is not applicable.\nPayment terms: 10% advance and balance against monthly RA bills.\nSite office is in our scope.\nLocation: Karnal.\nWe will inform the meeting date.\nThis is at tender stage.\nWe will provide labour camp.\nLast date of bid submission is 20 January 2027.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.emd": {
+      "found": "m1"
+     },
+     "civil.payment_terms": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g053",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 53",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. We have been awarded this project. Is labour accommodation required? EMD amount will be advised shortly. Site visit is scheduled on 10 January 2027. Completion period will be informed later. Location: Guntur.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g054",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 54",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nWe have received the LOI for this job.\nWork will commence from 15 February 2027.\nCompletion period will be informed later.\nSite office is in our scope.\nWe will provide labour camp.\nPre-bid meeting on 12 January 2027.\nPlease let us know when you can do a site visit.\nPayment will be made within 30 days of RA bill.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.clarity_meeting": {
+      "found": "m1"
+     },
+     "civil.payment_terms": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.start_date": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g055",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 55",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed.\nWater and electricity availability will be confirmed later.\nThe site is at Guntur.\nIs labour accommodation required?\nSite visit is scheduled on 10 January 2027.\nKindly mention your payment terms.\nStart date will be intimated after approval.\nTime for completion: 30 days.\nWe will inform the meeting date.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     },
+     "civil.duration": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g056",
+   "tags": [
+    "civil"
+   ],
+   "subject": "Enquiry 56",
+   "messages": [
+    "Dear Sir,\n\nKindly send your quotation for civil work of an industrial shed. We will inform the meeting date. Last date of bid submission is 20 January 2027. We have received the LOI for this job. We will provide labour camp. Site office will be arranged by you. Site visit is scheduled on 10 January 2027. Water and electricity availability will be confirmed later. The site is at Jalandhar. EMD amount will be advised shortly. Payment terms: 10% advance and balance against monthly RA bills.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "civil"
+    ],
+    "items": {
+     "civil.location": {
+      "found": "m1"
+     },
+     "civil.scope_site_office": {
+      "found": "m1"
+     },
+     "civil.client_award": {
+      "found": "m1"
+     },
+     "civil.site_visit": {
+      "found": "m1"
+     },
+     "civil.scope_labour_accommodation": {
+      "found": "m1"
+     },
+     "civil.payment_terms": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g057",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 57",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. Food for operators will be provided by us. Diesel will be supplied by us. Payment terms: 10% advance and balance against monthly RA bills. Machine will work in single shift. Project location is Vapi.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g058",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 58",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. Payment terms: 10% advance and balance against monthly RA bills. What are the mobilization charges? Required for about 4 months. Machine will work in single shift. PPE is mandatory at site. Operator food in your scope. Fuel in your scope. Working days per month will be confirmed. Accommodation and travel of operators by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g059",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 59",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire. Project location is Jalandhar. What are the mobilization charges? 26 working days per month. Operator food in your scope. Required for about 4 months. Payment terms to be discussed later. PPE shall be provided by you.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.ppe": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g060",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 60",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire.\nPPE shall be provided by you.\nHire period is 8 months.\nAccommodation and travel of operators by us.\nCan you work in double shift?\nWhat are the mobilization charges?\nOperator food in your scope.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.ppe": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g061",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 61",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire. 26 working days per month. Fuel in your scope. Location: Guntur. What are the mobilization charges? PPE is mandatory at site. Hire period is 4 months. Double shift operation. Food for operators will be provided by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g062",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 62",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire.\nDiesel will be supplied by us.\nLocation: Hubli.\nAccommodation and travel of operators by us.\nWhat are the mobilization charges?\n26 working days per month.\nPPE shall be provided by you.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.ppe": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g063",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 63",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. Required for about 8 months. Mobilization and demobilization charges will be paid by us. Project location is Jalandhar. Machine will work in single shift.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.mob_demob_charges": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g064",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 64",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. Payment will be made within 30 days of RA bill. The site is at Vapi. Required for about 8 months. Diesel will be supplied by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g065",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 65",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. 26 working days per month. Hire period is 8 months. Machine will work in single shift. Diesel will be supplied by us. Accommodation and travel of operators by us. Location: Karnal.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g066",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 66",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. Food for operators will be provided by us. Payment will be made within 45 days of RA bill. Machine will work in single shift. Project location is Ujjain. Hire period is 8 months.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g067",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 67",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire. Double shift operation. Accommodation and travel of operators by us. Food for operators will be provided by us. Working days per month will be confirmed.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g068",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 68",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire.\nRequired for about 3 months.\nPayment terms: 10% advance and balance against monthly RA bills.\nOperator food in your scope.\nAccommodation and travel of operators by us.\nPlease advise your fuel consumption.\nPPE is mandatory at site.\nMobilization and demobilization charges will be paid by us.\nThe site is at Vapi.\nMachine will work in single shift.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.mob_demob_charges": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g069",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 69",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire. Hire period will be confirmed later. Please advise your fuel consumption. Accommodation and travel of operators by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g070",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 70",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire.\nWorking days per month will be confirmed.\nAccommodation and travel of operators by us.\nProject location is Jalandhar.\nPlease advise your fuel consumption.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g071",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 71",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire. Payment terms to be discussed later. 26 working days per month. Project location is Karnal. Diesel will be supplied by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g072",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 72",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire. Please advise your fuel consumption. Required for about 4 months. What are the mobilization charges? Accommodation and travel of operators by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g073",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 73",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire.\nPayment terms to be discussed later.\n26 working days per month.\nPPE is mandatory at site.\nLocation: Durgapur.\nDouble shift operation.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g074",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 74",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire.\nPlease advise your fuel consumption.\nRequired for about 3 months.\nFood for operators will be provided by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     }
+    }
+   }
+  },
+  {
+   "id": "g075",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 75",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire.\nFuel in your scope.\nPayment terms: 10% advance and balance against monthly RA bills.\nPPE is mandatory at site.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.fuel_criteria": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g076",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 76",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire. Mobilization and demobilization charges will be paid by us. Payment will be made within 30 days of RA bill. Operator food in your scope. Machine will work in single shift. Required for about 4 months. Accommodation and travel of operators by us. PPE shall be provided by you. The site is at Guntur. Working days per month will be confirmed.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.ppe": {
+      "found": "m1"
+     },
+     "hiring.mob_demob_charges": {
+      "found": "m1"
+     },
+     "hiring.payment_terms": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g077",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 77",
+   "messages": [
+    "Dear Sir,\n\nWe need one 50 ton crane on hire.\nWhat are the mobilization charges?\nDouble shift operation.\nHire period will be confirmed later.\nPPE is mandatory at site.\nAccommodation and travel of operators by us.\nLocation: Jalandhar.\nPlease advise your fuel consumption.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g078",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 78",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire. What are the mobilization charges? Required for about 3 months. 26 working days per month. Operator food in your scope. Accommodation and travel of operators by us. Payment terms to be discussed later. Double shift operation. PPE shall be provided by you.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.working_days": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.hire_period": {
+      "state": "conditional"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     },
+     "hiring.ppe": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g079",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 79",
+   "messages": [
+    "Dear Sir,\n\nWe need one 25 ton crane on hire. Food for operators will be provided by us. Payment terms to be discussed later. Hire period will be confirmed later. Working days per month will be confirmed. Project location is Ujjain. Please advise your fuel consumption. PPE is mandatory at site. Mobilization and demobilization charges will be paid by us. Accommodation and travel of operators by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.location": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.mob_demob_charges": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  },
+  {
+   "id": "g080",
+   "tags": [
+    "hiring"
+   ],
+   "subject": "Enquiry 80",
+   "messages": [
+    "Dear Sir,\n\nWe need one 80 ton crane on hire.\nPPE is mandatory at site.\nOperator food in your scope.\nMachine will work in single shift.\nAccommodation and travel of operators by us.\n\nRegards,\nSuresh Patil"
+   ],
+   "gold": {
+    "is_enquiry": true,
+    "checklists": [
+     "hiring"
+    ],
+    "items": {
+     "hiring.machinery_required": {
+      "found": "m1"
+     },
+     "hiring.food": {
+      "found": "m1"
+     },
+     "hiring.shift": {
+      "found": "m1"
+     },
+     "hiring.accommodation_travel": {
+      "found": "m1"
+     }
+    }
+   }
+  }
+ ]
+}
