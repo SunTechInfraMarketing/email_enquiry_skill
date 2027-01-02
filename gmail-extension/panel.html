@@ -1,29 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFQ Checker</title><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Enquiry Mail</title><link rel="stylesheet" href="style.css"></head><body>
 <main class="panel">
 <div class="row top"><span class="mute">Open email</span><button class="link" id="settings">Settings</button></div>
 <h1 id="subject">Looking for an open email…</h1>
-<p id="hint" class="note" hidden></p>
+<div id="hint" class="note" hidden></div>
 <section id="start" hidden>
-  <div class="row"><button class="main" id="check">Check this email</button><button id="cancel" hidden>Cancel</button><button id="add">Add files</button></div>
+  <div class="row"><button class="main" id="check">Check this email</button><button id="cancel" hidden>Stop waiting</button><button id="add" hidden>Add files</button></div>
   <label class="pick">Checklist <select id="choice"></select></label>
-  <input type="file" id="files" multiple accept=".pdf,.xlsx,.xlsm,.docx,.png,.jpg,.jpeg,.webp,.gif,.csv,.txt" hidden>
+  <input type="file" id="files" multiple hidden aria-label="Files to add">
   <ul id="fileList"></ul>
-  <div class="nokey"><p class="mute">No API key? Check it in a free chat instead:</p>
-  <div class="row"><button id="toChatGPT">Copy for ChatGPT</button><button id="toClaude">Copy for Claude</button></div></div>
 </section>
 <p id="status" role="status" aria-live="polite" hidden></p>
 <section id="result" hidden>
-  <p id="summary"></p>
-  <p id="warn" class="note" hidden></p>
-  <h2 id="count"></h2>
-  <div id="replyBox">
-  <label for="reply"><h2>Reply</h2></label>
-  <textarea id="reply" rows="15"></textarea>
-  <p id="blanks" class="mute"></p>
-  <div class="row"><button class="main" id="insert">Insert into Gmail</button><button id="copy">Copy</button><button class="link" id="rebuild" hidden>Rebuild from checklist</button></div>
-  <p class="mute">You review and send it yourself in Gmail.</p></div>
-  <h2 id="listHead">Checklist</h2>
-  <ul id="items" class="items"></ul>
-  <div id="team" hidden><h2>For your team to find out</h2><ul id="teamItems" class="items"></ul></div>
+  <section id="customer" aria-labelledby="customerHead"><h2 id="customerHead">Customer</h2><div id="customerBody"></div></section>
+  <div id="warn" class="note" hidden></div>
+  <section id="ready" aria-labelledby="readyHead"><h2 id="readyHead">What we have</h2><p id="headline"></p><ul id="counts" class="counts"></ul></section>
+  <section id="listBox" aria-labelledby="listHead"><h2 id="listHead">Checklist</h2><ul id="items" class="items"></ul></section>
+  <section id="docs" aria-labelledby="docsHead" hidden><h2 id="docsHead">Attachments</h2><ul id="docItems" class="items"></ul></section>
+  <section id="team" aria-labelledby="teamHead" hidden><h2 id="teamHead">For your team to find out</h2><ul id="teamItems" class="items"></ul></section>
+  <section id="replyBox" aria-labelledby="replyHead">
+    <h2 id="replyHead">Reply</h2>
+    <label class="pick">Written by <select id="mode"><option value="auto">Chosen automatically</option><option value="template">Standard template</option><option value="ai">AI</option></select></label>
+    <p id="how" class="mute"></p>
+    <textarea id="reply" rows="15" aria-labelledby="replyHead"></textarea>
+    <p id="blanks" class="mute"></p>
+    <ul id="issues" class="issues" aria-live="polite"></ul>
+    <div class="row"><button id="rebuild">Write again</button><button id="copy">Copy</button><span id="replySaid" role="status"></span></div>
+  </section>
+  <section id="approval" aria-labelledby="approvalHead">
+    <h2 id="approvalHead">Approve</h2>
+    <p id="to"></p>
+    <label class="tick" id="allBox" hidden><input type="checkbox" id="all"> <span id="allText"></span></label>
+    <label class="tick"><input type="checkbox" id="approve"> I have read this reply and approve it</label>
+    <div class="row"><button class="main" id="save" disabled>Save as Gmail draft</button><span id="saveSaid" role="status"></span></div>
+    <div id="existing" class="note" role="status" hidden></div>
+    <p class="mute">It isn't sent. You review and send it yourself in Gmail.</p>
+  </section>
 </section>
+<details id="free" hidden><summary>Use ChatGPT or Claude instead</summary>
+  <p class="mute">Copies the open email and your checklist, for a chat you paste them into. No key needed.</p>
+  <div class="row"><button id="toChatGPT">Copy for ChatGPT</button><button id="toClaude">Copy for Claude</button></div></details>
 </main><script type="module" src="panel.js"></script></body></html>

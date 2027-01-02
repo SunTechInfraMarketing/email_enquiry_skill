@@ -1,15 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RFQ Checker settings</title><link rel="stylesheet" href="style.css"></head><body>
-<form class="page" id="form">
-<h1>RFQ Checker settings</h1>
-<section><label for="model">AI model</label><select id="model"><optgroup label="Google Gemini"><option value="gemini-3.8-flash">Gemini 3.8 Flash: balanced</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite: fastest, lowest cost</option><option value="gemini-4-argon">Gemini 4 Argon: most thorough</option></optgroup><optgroup label="Claude"><option value="claude-haiku-5-5">Claude Haiku 5.5: fastest, lowest cost</option><option value="claude-sonnet-5-6">Claude Sonnet 5.6: balanced</option><option value="claude-opus-5-6">Claude Opus 5.6: most thorough</option></optgroup></select></section>
-<section id="geminiBox"><label for="geminiKey">Gemini API key</label><input type="password" id="geminiKey" autocomplete="off" spellcheck="false">
-<p class="note">Use a key from a Google project with billing turned on. On the free tier, Google can use what you send to improve its products and people may review it, so don't use it for client emails.</p></section>
-<section id="claudeBox"><label for="apiKey">Claude API key</label><input type="password" id="apiKey" autocomplete="off" spellcheck="false"><p class="mute">Create one at platform.claude.com.</p></section>
-<section><p class="mute">The key is stored unencrypted in this Chrome profile, so set a spending limit on it. When you check an email, its text and any files you add are sent to the service you chose.</p>
-<div class="row"><button type="button" id="test">Test connection</button><span id="tested" role="status"></span></div></section>
-<section><label for="checklist">Checklists</label><p class="mute">Start each checklist with a # heading, then one item per line. The right checklist is chosen from the email.<br>(find out) marks something your team looks up, so it isn't asked in the reply.<br>Scope: marks something either side could provide. These are combined into one question.</p><textarea id="checklist" rows="26"></textarea></section>
-<section><label for="missingTemplate">Reply when something is missing</label><p class="mute">Filled in for you: {{contact_name}}, {{topic}}, {{missing_list}}. Use [square brackets] for anything the person should fill in.</p><textarea id="missingTemplate" rows="13"></textarea></section>
-<section><label for="completeTemplate">Reply when everything is there</label><textarea id="completeTemplate" rows="9"></textarea></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Enquiry Mail settings</title><link rel="stylesheet" href="style.css"></head><body>
+<main class="page">
+<h1>Enquiry Mail settings</h1>
+<section id="pairBox"><h2>This computer</h2><p id="service" role="status"></p>
+  <form id="pairForm" hidden><label for="code">Pairing code</label><p class="mute">Double-click pair-enquiry-mail.cmd in the Enquiry Mail folder and type the 8 numbers it shows.</p>
+  <div class="row"><input type="text" id="code" inputmode="numeric" autocomplete="off" maxlength="12"><button class="main">Connect</button></div></form>
+  <div class="row"><button type="button" id="retry" hidden>Try again</button></div></section>
+<section id="old" hidden><h2>Settings from version 1</h2><p class="note" id="oldText"></p>
+  <div class="row"><button type="button" id="oldMove">Move them here</button><button type="button" id="oldDelete">Delete them</button><span id="oldSaid" role="status"></span></div></section>
+<div id="all" class="page-part" hidden>
+<section><h2>Gmail</h2><p id="gmail" role="status"></p>
+  <p class="mute">Lets Enquiry Mail read the conversation you open, with its attachments, and save an approved reply as a draft. It can't send email.</p>
+  <div class="row"><button type="button" id="client">Choose Google client file</button><button type="button" id="connect">Connect Gmail</button><button type="button" id="disconnect">Disconnect</button><input type="file" id="clientFile" accept=".json" hidden aria-label="Google client file"></div>
+  <p class="mute">The client file comes from Google Cloud. See docs/GOOGLE_CLOUD_SETUP.md.</p></section>
+<form id="form" class="page-part">
+<section><h2>Checking</h2>
+  <label class="tick"><input type="checkbox" id="auto_analyse"> Check each email automatically when I open it.</label>
+  <p class="mute">If Gmail isn't connected, this works only while the side panel is open. A check can use AI only if you turn AI on below.</p>
+  <label for="our_domains">Your company's email domains</label><p class="mute">So your own messages aren't read as the customer's. Separate them with commas, for example company.com.</p><input type="text" id="our_domains" autocomplete="off" spellcheck="false"></section>
+<section><h2>AI</h2>
+  <label class="tick"><input type="checkbox" id="use_ai"> Use AI. I agree that email text and readable attachments are sent to the service chosen below.</label>
+  <p class="mute">Without AI, emails are checked with fixed rules on this computer. They find less.</p>
+  <label for="model">AI model</label><select id="model"></select>
+  <label for="key" id="keyLabel">API key</label><input type="password" id="key" autocomplete="off" spellcheck="false"><p class="mute" id="keyText"></p>
+  <p class="note" id="geminiNote">Use a key from a Google project with billing turned on. On the free tier, Google can use what you send to improve its products and people may review it, so don't use it for client emails.</p>
+  <label for="daily_ai_calls">Most AI requests in 24 hours</label><input type="number" id="daily_ai_calls" min="1" max="5000">
+  <div class="row"><button type="button" id="test">Test connection</button><button type="button" id="removeKey">Remove key</button><span id="tested" role="status"></span></div></section>
+<section><h2 id="checklistHead">Checklists</h2><p class="mute">Start each checklist with a # heading, then one item per line. The right checklist is chosen from the email.<br>(find out) marks something your team looks up, so it isn't asked in the reply.<br>Scope: marks something either side could provide. These are combined into one question.</p>
+  <textarea id="checklist" aria-labelledby="checklistHead" rows="26" spellcheck="false"></textarea><div id="checklistNotes" class="note" hidden></div>
+  <div class="row"><button type="button" id="resetChecklist">Use the standard checklists</button><span id="checklistSaid" role="status"></span></div></section>
+<section><h2>Replies</h2>
+  <label for="reply_mode">Written by</label><select id="reply_mode"><option value="auto">Chosen automatically</option><option value="template">Standard template</option><option value="ai">AI</option></select>
+  <label for="reply_language">Language</label><select id="reply_language"><option value="">The customer's language</option><option value="en">English</option><option value="hi">Hindi</option></select></section>
+<section><label for="missing_information">Reply when something is missing</label><p class="mute">Filled in for you: {{contact_name}}, {{topic}}, {{question_list}}. Use [square brackets] for anything the person should fill in.</p><textarea id="missing_information" rows="13"></textarea></section>
+<section><label for="complete">Reply when everything is there</label><textarea id="complete" rows="9"></textarea></section>
+<section><label for="acknowledgement">Reply when nothing needs asking, but something is still open</label><textarea id="acknowledgement" rows="9"></textarea></section>
+<section><label for="follow_up">Reminder when you already asked</label><textarea id="follow_up" rows="10"></textarea>
+  <div class="row"><button type="button" id="resetTemplates">Use the standard replies</button><span id="repliesSaid" role="status"></span></div></section>
+<section><h2>Other AI apps</h2>
+  <label class="tick"><input type="checkbox" id="mcp_drafts"> Let apps connected to Enquiry Mail, such as Claude Desktop, ask me to approve a draft.</label>
+  <p class="mute">Off is safer. Some apps can answer that question without showing it to you.</p></section>
 <div class="row"><button class="main">Save</button><span id="saved" role="status"></span></div>
-<section><h2>Share with your team</h2><p class="mute">Export saves the checklist, templates and model. Your API keys are not included.</p><div class="row"><button type="button" id="export">Export settings</button><button type="button" id="import">Import settings</button><input type="file" id="file" accept=".json" hidden></div></section>
-</form><script type="module" src="options.js"></script></body></html>
+</form>
+<section><h2>Share with your team</h2><p class="mute">Export saves the checklists, replies and choices above. Your API key and Gmail connection are not included.</p>
+  <div class="row"><button type="button" id="export">Export settings</button><button type="button" id="import">Import settings</button><input type="file" id="file" accept=".json" hidden aria-label="Settings file"></div></section>
+<section><h2>Activity</h2><p id="usage"></p><details><summary>Last 100 events</summary><table><tbody id="events"></tbody></table></details>
+  <p class="mute">Kept on this computer only. It has no email text, names or addresses.</p>
+  <label class="pick">Delete entries after <select id="keep_days"><option value="30">30 days</option><option value="90">90 days</option><option value="365">1 year</option></select></label>
+  <div class="row"><button type="button" id="deleteData">Delete activity and checks</button><span id="deleted" role="status"></span></div></section>
+</div>
+</main><script type="module" src="options.js"></script></body></html>

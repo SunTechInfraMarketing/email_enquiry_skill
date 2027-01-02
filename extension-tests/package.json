@@ -1,0 +1,13 @@
+{
+  "name": "enquiry-mail-extension-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"unit/*.test.mjs\"",
+    "test:browser": "node --test \"browser/*.test.mjs\""
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

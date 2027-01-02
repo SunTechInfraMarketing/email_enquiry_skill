@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enquiry-mail"
+version = "2.0.0"
+description = "Checks enquiry emails against company checklists and prepares Gmail reply drafts"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.170,<1",
+  "uvicorn>=0.58,<1",
+  "httpx>=0.29,<1",
+  "pydantic>=2.14,<3",
+  "keyring>=25.7,<26",
+  "mcp>=2.4,<3",
+  "pypdf>=7.4,<8",
+  "openpyxl>=3.1.5,<4",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.25,<3"]
+test = ["pytest>=9", "pytest-cov>=7", "python-docx>=1.2", "anthropic>=2.25,<3"]
+
+[tool.setuptools.packages.find]
+include = ["enquiry_mail*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

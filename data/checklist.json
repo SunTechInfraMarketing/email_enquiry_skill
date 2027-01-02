@@ -1,0 +1,1686 @@
+{
+  "schema_version": 1,
+  "version": "2027-01-02",
+  "source": "Email Check List.xlsx, sheet PilingcivilHiring. Each item's 'workbook' entry has the original cell and its exact text.",
+  "definitions": {
+    "location": {
+      "label": "Location of project",
+      "category": "technical",
+      "kind": "value",
+      "question": "Please share the exact location of the project site.",
+      "exclude": "site (office|visit|inspection)|\\b(registered|head|branch|corporate|our) office\\b|office address",
+      "anchors": [
+        "\\blocation\\b",
+        "\\blocated\\b",
+        "\\baddress\\b",
+        "\\bsite\\b",
+        "\\b(project|plant|plot|factory|warehouse|tower|bridge|building|flyover|terminal|depot|yard|campus)\\b.*\\b(at|in|near)\\b",
+        "\\b(at|near|in) (?-i:[A-Z][a-z]{2})",
+        "\\bour (?-i:[A-Z][a-z]{2,}) (unit|plant|works|site|factory|facility|campus|refinery|project|yard)\\b",
+        "साइट|स्थान",
+        "\\b(?:village|vill\\.|dist\\.|district|taluka|tehsil)\\s",
+        "\\b(?-i:[A-Z][a-z]{2,}) (?:GIDC|MIDC|SIDCUL|SEZ|SIR|site)\\b",
+        "\\b(?-i:[A-Z][a-z]{3,}) me (?:ek|hamar|humar|nay[ai])"
+      ],
+      "value_pattern": "(?:\\b(?:location|address)\\b(?:\\s+of\\s+(?:the\\s+)?\\w+)?\\s*(?:is|:|-|–|=)+\\s*(?:at\\s+|in\\s+)?(?P<v1>[^.;\\n]{3,90}))|(?:\\bsite\\s*(?:is\\s*)?(?::|-|–|\\bat\\b|\\bin\\b|\\bnear\\b|\\blocated (?:at|in|near)\\b)\\s*(?P<v2>(?-i:[A-Z])[\\w-]+(?:[ ,]+(?-i:[A-Z])[\\w-]*| \\d{1,3}\\b(?! *(?:nos?|piles?|x|mm|mtrs?|m)\\b))*))|(?:\\b(?:project|plant|plot|factory|warehouse|tower|bridge|building|flyover|terminal|depot|yard|campus|piles|works?)\\b[^.;\\n]{0,60}?\\b(?:at|in|near)\\s+(?!(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|phase|single|double)\\b)(?P<v3>(?-i:[A-Z])[\\w-]+(?:[ ,]+(?-i:[A-Z])[\\w-]*| \\d{1,3}\\b(?! *(?:nos?|piles?|x|mm|mtrs?|m)\\b))*))|(?:\\b(?:at|near|in)\\s+(?!(?:site|tender|your|our|the|present|least|once|what|which|bid|pre|client|contractor|owner|phase|single|double|piling|pile|civil|english|hindi|excel|word|january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\\b)(?P<v4>(?-i:[A-Z][a-z]{2,})(?:[ ,]+(?-i:[A-Z])[\\w-]*| \\d{1,3}\\b(?! *(?:nos?|piles?|x|mm|mtrs?|m)\\b))*))|(?:\\bour\\s+(?P<v5>(?-i:[A-Z][a-z]{2,}))\\s+(?:unit|plant|works|site|factory|facility|campus|refinery|project|yard)\\b)|(?:\\b(?:village|vill\\.|dist\\.|district|taluka|tehsil)\\s+(?P<v7>(?-i:[A-Z])[\\w-]+(?:[ ,]+(?-i:[A-Z])[\\w-]*)*))|(?P<v8>\\b(?!(?:The|Our|Your|This|That|Project|Construction|Job|Work|New|Near|Any|Each|Every|Both|Same|Main|Visit|From|For|Per|Dear|Before|After)\\b)(?-i:[A-Z][a-z]{2,})\\s+(?:GIDC|MIDC|SIDCUL|SEZ|SIR|site(?= (?:ke|par|pe|me|mein|for)\\b)))|(?:\\bour\\s+(?P<v9>(?-i:[A-Z][a-z]{2,}(?: [A-Z0-9][\\w-]*){1,3}))\\s+(?:unit|plant|works|site|factory|facility|campus|refinery|project|yard)\\b)|(?:(?P<v10>(?-i:[A-Z][a-z]{3,})) me (?:ek|hamar\\w+|humar\\w+|nay[ai])\\b)",
+      "may_be_in": [
+        "boq",
+        "soil",
+        "drawing",
+        "tender"
+      ],
+      "hints": "@\\s*(?-i:[A-Z])|\\bwhere\\s*[-:]|\\bDt\\b"
+    },
+    "boq": {
+      "label": "BOQ",
+      "category": "documentation",
+      "kind": "document",
+      "document_type": "boq",
+      "question": "Please share the bill of quantities (BOQ).",
+      "anchors": [
+        "\\bboq\\b",
+        "bill of quantit",
+        "schedule of (quantities|rates)",
+        "\\bquantity sheet\\b"
+      ],
+      "markers": [
+        "\\b(qty|quantity|quantities)\\b",
+        "\\b(rate|amount)\\b",
+        "\\b(unit|uom)\\b",
+        "\\bdescription\\b",
+        "bill of quantit|\\bboq\\b|schedule of (quantities|rates)",
+        "\\b(cum|sqm|rmt|nos|mt|kg)\\b"
+      ],
+      "min_markers": 4,
+      "may_be_in": [
+        "tender"
+      ]
+    },
+    "duration": {
+      "label": "Time duration",
+      "category": "commercial",
+      "kind": "value",
+      "compare": "days",
+      "question": "Please confirm the time allowed to complete the work.",
+      "exclude": "payment|\\bpaid\\b|credit|\\bDLP\\b|liability|warrant|valid|notice|invoice|\\bbills?\\b|curing|\\bhir(e|ing)\\b|retention|(?<!including )(?<!excluding )\\bmobili[sz]|deliver|\\b(offer|quote|quotation|reply|respond|revert|submit|submission|bid)\\b|after completion|from completion|\\bforms?\\b|formalit|registration|\\bdocuments?\\b",
+      "anchors": [
+        "\\bduration\\b",
+        "time (period|limit|frame)",
+        "\\btimeline\\b",
+        "completion (period|time|date)",
+        "time (for|of) completion",
+        "complet(e|ed|ion).{0,30}\\b(in|within)\\b",
+        "\\bwithin\\b.{0,20}\\b(days?|weeks?|months?)\\b",
+        "contract period",
+        "\\b(total|required|allotted|allowed) time\\b",
+        "\\btime (required|allowed|allotted)\\b",
+        "समय",
+        "(?:^|[|;,]\\s*|\\b(?:total|available|completion|whole)\\s+)time(?: available| period)?\\s*(?:is|will be|:|\\||-|=)?\\s*(?:about|around|approx\\.?|tentatively)?\\s*(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|thirty)",
+        "\\bcompletion\\b[^.;\\n\\d]{0,25}\\d",
+        "\\bcalendar days\\b",
+        "\\bfrom (?:the )?(?:date of )?handing over\\b",
+        "\\bkhatam\\b"
+      ],
+      "value_pattern": "(?P<v1>(?:(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|thirty)\\s*(?:to|-|–)\\s*)?(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|thirty)(?:\\s*\\([a-z -]+\\))?\\s*(?:working\\s+|calendar\\s+)?(?:days?|weeks?|months?|years?|din|haft[ae]|mahin[ae]))\\b",
+      "may_be_in": [
+        "tender"
+      ],
+      "hints": "\\b\\d+\\s*(?:working |calendar )?(?:days?|weeks?|months?|mahin[ae]|din)\\b|\\b(?:finish|over) (?:in|within)\\b"
+    },
+    "payment_terms": {
+      "label": "Payment terms",
+      "category": "commercial",
+      "kind": "value",
+      "question": "Please share your payment terms.",
+      "anchors": [
+        "payment",
+        "\\bcredit (period|of|days)\\b",
+        "\\bRA bills?\\b",
+        "भुगतान"
+      ],
+      "value_pattern": "(?P<v1>(?:\\d+\\s*(?:%|percent\\b|per cent\\b|pct\\b)[^.;\\n]{0,80})|(?:(?:within|in|after|net)\\s*\\d+\\s*days?[^.;\\n]{0,50})|(?:\\d+\\s*days?\\s*(?:credit|from|after|of)[^.;\\n]{0,50})|(?:against\\s+(?:monthly\\s+)?(?:RA\\s+)?bills?[^.;\\n]{0,50})|(?:(?:monthly|fortnightly|weekly)\\s+(?:RA\\s+)?(?:bills?|payment|billing)[^.;\\n]{0,40})|(?:(?:full|part)\\s+advance[^.;\\n]{0,40})|(?:har\\s+(?:\\d+\\s*)?(?:din|haft[ae]|mahin[ae])[^.;\\n]{0,50})|(?:every\\s+(?:\\d+\\s*)?(?:days?|weeks?|months?)[^.;\\n]{0,50}))",
+      "may_be_in": [
+        "tender",
+        "terms"
+      ],
+      "hints": "\\bmoney\\b|\\bpaid\\b|\\bpay\\b|\\bpaisa\\b|\\bcredit\\b|\\bbills?\\b|\\bbilling\\b"
+    },
+    "scope_of_work": {
+      "label": "Scope of work",
+      "category": "technical",
+      "kind": "text",
+      "question": "Please describe the full scope of work expected from us.",
+      "anchors": [
+        "scope of (the )?work",
+        "\\bwork (includes|involves|comprises|consists)\\b",
+        "\\bscope\\s*(:|-|is|includes|covers)",
+        "कार्य का दायरा",
+        "\\bscope\\b",
+        "\\b(?:job|work) (?:involves|is|will be)\\b",
+        "\\b(?:you|u) (?:have|need) to do\\b",
+        "\\bwork\\s*[:|-]",
+        "\\bkaam\\b"
+      ],
+      "value_pattern": "(?:scope of (?:the )?works?\\s*(?:is|:|-|–|includes|covers|comprises|shall be|will be)+\\s*(?P<v1>[^.;\\n]{12,200}))|(?:\\bwork (?:includes|involves|comprises|consists of)\\s+(?P<v2>[^.;\\n]{12,200}))|(?:(?<!our )(?<!your )(?<!client )(?<!client's )(?<!contractor )(?<!contractor's )\\bscope\\s*(?::|-|includes|covers)\\s*(?P<v3>[^.;\\n]{12,200}))|(?:\\b(?:scope|(?:job|work) (?:involves|includes|is)|(?:have|need) to do|work\\s*[:|-]|aapka kaam)(?=\\W)[^.;\\n]{0,50}?\\b(?P<v4>(?:boring|drilling|casting|concreting|cage|reinforcement|excavation|shuttering|construction|plaster\\w*|flooring|foundations?|brick ?work|masonry|plinth|columns?|rcc|pcc|piles?|earthwork|trimix)\\b[^.;\\n]{0,160}))|(?:\\bscope (?:for you|of (?:the )?(?:contractor|agency|vendor))\\s*[:|-]\\s*(?P<v5>[^.;\\n]{12,200}))|(?P<v6>(?:boring|drilling|casting|concreting|cage|reinforcement|excavation|shuttering|construction|plaster\\w*|flooring|foundations?|brick ?work|masonry|plinth|columns?|rcc|pcc|piles?|earthwork|trimix) se (?:boring|drilling|casting|concreting|cage|reinforcement|excavation|shuttering|construction|plaster\\w*|flooring|foundations?|brick ?work|masonry|plinth|columns?|rcc|pcc|piles?|earthwork|trimix) tak[^.;\\n]{0,80})",
+      "may_be_in": [
+        "boq",
+        "tender",
+        "scope_matrix"
+      ],
+      "hints": "\\bboring\\b|\\bconcreting\\b|\\bcasting\\b|\\bcages?\\b|\\bplaster\\b|\\bshuttering\\b|\\bmasonry\\b|\\bfinishing\\b|\\bturn-?key\\b|\\blabou?r (?:basis|only|rate)\\b|\\bbrick\\w*"
+    },
+    "scope_electricity_water": {
+      "label": "Scope: Electricity and water",
+      "scope_name": "electricity and water",
+      "category": "operational",
+      "kind": "scope",
+      "question": "Please confirm whether electricity and water are in your scope or ours.",
+      "exclude": "power (plant|station|project|grid|corporation|house)|thermal|solar|hydro|water (level|table|treatment|tank)|waterproof",
+      "anchors": [
+        "\\belectric(ity|al)?\\b",
+        "\\bpower( supply)?\\b",
+        "\\bwater( supply)?\\b(?!\\s*(level|table))",
+        "बिजली|पानी",
+        "\\bbijli\\b",
+        "\\bpaa?ni\\b",
+        "\\blights?\\b(?=\\s*(?:and|&|/)\\s*water)"
+      ],
+      "parts": [
+        {
+          "id": "electricity",
+          "label": "electricity",
+          "anchors": [
+            "\\belectric(ity|al)?\\b",
+            "\\bpower( supply)?\\b",
+            "बिजली",
+            "\\bbijli\\b",
+            "\\blights?\\b(?=\\s*(?:and|&|/)\\s*water)"
+          ]
+        },
+        {
+          "id": "water",
+          "label": "water",
+          "anchors": [
+            "\\bwater( supply)?\\b(?!\\s*(level|table))",
+            "पानी",
+            "\\bpaa?ni\\b"
+          ]
+        }
+      ],
+      "may_be_in": [
+        "tender",
+        "scope_matrix"
+      ],
+      "hints": "\\bcurrent\\b|\\bpower\\b|\\blight\\b|\\bgenerators?\\b|\\bgensets?\\b|\\bDG\\b|\\bbijli\\b|\\bpaa?ni\\b|\\btankers?\\b|\\bborewell\\b|\\bwater\\b|\\belectric\\w*"
+    },
+    "scope_site_office": {
+      "label": "Scope: Site office",
+      "scope_name": "site office",
+      "category": "operational",
+      "kind": "scope",
+      "question": "Please confirm whether the site office is in your scope or ours.",
+      "anchors": [
+        "site office",
+        "office (space|cabin|container)",
+        "office cabin"
+      ],
+      "may_be_in": [
+        "tender",
+        "scope_matrix"
+      ],
+      "hints": "\\bcabins?\\b|\\bcontainers?\\b|\\b(?:your|site|as) office\\b"
+    },
+    "scope_labour_accommodation": {
+      "label": "Scope: Labour accommodation",
+      "scope_name": "labour accommodation",
+      "category": "operational",
+      "kind": "scope",
+      "question": "Please confirm whether labour accommodation is in your scope or ours.",
+      "anchors": [
+        "labou?r (accommodation|accomodation|camp|colony|hutments?|stay|quarters)",
+        "(accommodation|accomodation|stay) (for|of) (the )?(labou?r|workers|workmen)",
+        "(accommodation|accomodation|stay|hutments?)\\b[^.;,\\n]{0,20}\\b(labou?r|workers|workmen)\\b",
+        "labou?r ke rehne"
+      ],
+      "may_be_in": [
+        "tender",
+        "scope_matrix"
+      ],
+      "hints": "\\bstay\\b|\\brooms?\\b|\\bquarters\\b|\\bhutments?\\b|\\bcamps?\\b|\\btents?\\b|\\brehn[ae]\\b|\\brahenge\\b|\\blodging\\b|\\bsleep\\b"
+    },
+    "client_award": {
+      "label": "Has the client been awarded the job?",
+      "category": "commercial",
+      "kind": "decision",
+      "question": "Please confirm whether this job has already been awarded to you, or is at tender stage.",
+      "anchors": [
+        "\\baward(ed)?\\b",
+        "work order",
+        "\\bLO[IA]\\b",
+        "letter of (intent|award|acceptance)",
+        "\\bL1\\b",
+        "tender(ing)? stage",
+        "bidding (stage|for)",
+        "\\bpre-?bid\\b",
+        "\\bwon the\\b",
+        "\\b(?:order|job|project|work)\\b[^.;\\n]{0,20}\\b(?:bagged|secured|won|received)\\b",
+        "\\b(?:got|bagged|received|secured|won)\\b[^.;\\n]{0,12}\\b(?:order|job|project)\\b"
+      ],
+      "value_pattern": "(?P<v1>(?:(?:has|have|had)\\s+(?:already\\s+)?(?:been\\s+)?(?:awarded|won|received|secured)[^.;\\n]{0,80})|(?:(?:job|project|work|contract|order)\\s+(?:is|was)\\s+(?:already\\s+)?(?:awarded|secured)[^.;\\n]{0,60})|(?:(?:we are|being)\\s+L1[^.;\\n]{0,40})|(?:(?:at|in)\\s+(?:the\\s+)?(?:tender(?:ing)?|bid(?:ding)?|pre-?bid)\\s+stage)|(?:not\\s+(?:yet\\s+)?(?:been\\s+)?awarded[^.;\\n]{0,40})|(?:(?:LO[IA]|(?:work )?order|letter of (?:intent|award|acceptance))\\b[^.;\\n]{0,35}?\\b(?:is|are|was|has been|have been)\\s+(?:already\\s+)?(?:with us|received|in hand|issued to us|bagged|secured|confirmed)[^.;\\n]{0,40})|(?:awarded to us[^.;\\n]{0,40})|(?:(?:we have|already|have)\\s+(?:already\\s+)?(?:got|bagged|received|secured|won)\\s+(?:the |this )?(?:order|work order|job|project|contract|LO[IA])[^.;\\n]{0,40})|(?:(?:at|in)\\s+(?:the\\s+)?(?:bidding|tendering)\\s+stage))",
+      "negative_is_answer": true,
+      "may_be_in": [],
+      "past_is_fine": true,
+      "exclude": "\\b(?:once|after|when|if|until|till|unless|subject to|upon|on receipt|before|as soon as)\\b",
+      "hints": "\\bwork order\\b|\\bLO[IA]\\b|\\bP\\.?O\\b|\\border in hand\\b|\\b(?:awarded|allotted|bagged)\\b|\\bour own\\b"
+    },
+    "start_date": {
+      "label": "Work start date",
+      "category": "commercial",
+      "kind": "value",
+      "compare": "date",
+      "question": "Please confirm the expected work start date.",
+      "exclude": "tender|\\bbid|submission|due date|visit|meeting|quot|valid|last date|\\boffer\\b|liability|\\bDLP\\b",
+      "anchors": [
+        "\\bstart(ing|s|ed)?\\b",
+        "\\bcommenc(e|ement|ing)\\b",
+        "\\bbegin(ning)?\\b",
+        "शुरू",
+        "\\bshuru\\b"
+      ],
+      "value_pattern": "(?P<v1>(?:\\d{1,2}[./-]\\d{1,2}[./-]\\d{2,4})|(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?,?\\s*(?:\\d{4})?)|(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?\\s+(?:\\d{1,2}(?:st|nd|rd|th)?,?\\s*)?(?:\\d{4}))|(?:(?:first|second|third|last|1st|2nd|3rd|4th)\\s+week\\s+of\\s+\\w+)|(?:immediate(?:ly)?)|(?:next\\s+(?:week|month))|(?:(?:early|mid|end of|beginning of|around|by|from|in)\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*(?:\\s+(?:end|beginning))?\\b(?!\\s*\\d))|(?:(?:after|post)\\s+(?:holi|diwali|dussehra|navratri|eid|ganpati|pongal|monsoons?|rains?|barish))|(?:(?:holi|diwali|dussehra|navratri|eid|ganpati|pongal|monsoons?|rains?|barish) ke baad))",
+      "may_be_in": [
+        "tender"
+      ],
+      "hints": "\\b(?:start|begin|commenc|shuru)\\w*\\b"
+    }
+  },
+  "checklists": [
+    {
+      "id": "piling",
+      "label": "Piling work",
+      "signals": [
+        "\\bpill?(?:e|es|ing)\\b(?!\\s*caps?\\b)",
+        "\\bmicro-?pil(e|es|ing)\\b",
+        "\\bdiaphragm wall\\b",
+        "\\bCFA\\b",
+        "\\bDMC\\b",
+        "पाइलिंग|पाइल"
+      ],
+      "items": [
+        {
+          "id": "piling.location",
+          "define": "location",
+          "workbook": [
+            {
+              "cell": "B3",
+              "text": "Location of Project"
+            }
+          ]
+        },
+        {
+          "id": "piling.soil_report",
+          "label": "Soil report",
+          "category": "documentation",
+          "kind": "document",
+          "document_type": "soil",
+          "question": "Please share the soil investigation report.",
+          "anchors": [
+            "soil (investigation|report|test|data)",
+            "geo-?tech(nical)?",
+            "bore ?(hole|log)s?( report| data)?",
+            "\\bGTI?R\\b",
+            "मिट्टी"
+          ],
+          "markers": [
+            "\\bbore\\s*(hole|log)s?\\b|\\bBH[- ]?\\d",
+            "\\bSPT\\b|\\bN[- ]?value",
+            "bearing capacity|\\bSBC\\b",
+            "soil (profile|strata|investigation|classification)|geotechnical",
+            "(ground\\s*)?water (table|level)",
+            "cohesion|friction angle|internal friction|shear (strength|parameters)",
+            "\\b(silty|clayey|sandy|weathered rock|hard rock)\\b"
+          ],
+          "min_markers": 3,
+          "may_be_in": [
+            "tender"
+          ],
+          "workbook": [
+            {
+              "cell": "B5",
+              "text": "Soil Report"
+            }
+          ]
+        },
+        {
+          "id": "piling.qualification_criteria",
+          "label": "Qualification criteria",
+          "category": "commercial",
+          "kind": "text",
+          "question": "Please share the qualification criteria for contractors.",
+          "anchors": [
+            "qualif(ication|ying|y)",
+            "eligib(le|ility)",
+            "\\bPQ\\b",
+            "minimum (turnover|experience)",
+            "similar works?",
+            "\\bturnover\\b",
+            "\\b(?:bidder|contractor|tenderer|agency)s?\\b[^.;\\n]{0,10}\\b(?:shall|should|must) have\\b"
+          ],
+          "value_pattern": "(?:(?:qualif(?:ication|ying)|eligibility)\\s*(?:criteria|requirements?)?\\s*(?:is|are|:|-|–)+\\s*(?P<v1>[^.;\\n]{8,200}))|(?P<v2>minimum\\s+(?:annual\\s+)?(?:turnover|experience)[^.;\\n]{5,120})|(?P<v3>\\d+\\s+similar works?[^.;\\n]{0,120})|(?P<v4>(?:bidder|contractor|tenderer|agency)s?\\s+(?:shall|should|must)\\s+have\\s+(?:completed|executed|done|successfully|minimum|at least|an?\\s)[^\\n;]{10,200})|(?P<v5>(?:average\\s+)?annual\\s+turnover[^\\n;]{10,160})",
+          "may_be_in": [
+            "tender"
+          ],
+          "past_is_fine": true,
+          "hints": "\\bexperience\\b|\\beligib\\w*|\\bturnover\\b|\\bshould have (?:executed|done|completed|installed)\\b",
+          "workbook": [
+            {
+              "cell": "B6",
+              "text": "Qualificaion Criteria",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "piling.boq",
+          "define": "boq",
+          "workbook": [
+            {
+              "cell": "B7",
+              "text": "BOQ Available ",
+              "change": "\"Available\" left out"
+            }
+          ]
+        },
+        {
+          "id": "piling.diameter_depth",
+          "label": "Pile diameter and depth",
+          "category": "technical",
+          "kind": "value",
+          "question": "Please confirm the pile diameter and depth.",
+          "needs_in_soil": "\\bpiles?\\b",
+          "anchors": [
+            "\\bdia(meter|metre)?\\b",
+            "Ø",
+            "\\bdepth\\b",
+            "\\bdeep\\b",
+            "pile length",
+            "व्यास|गहराई",
+            "\\blong\\b",
+            "\\blength\\b",
+            "\\bgehrai\\b",
+            "\\bpiles?\\b[^.;\\n]{0,30}\\d\\s*(?:mm)?\\s*(?:x|×)\\s*\\d"
+          ],
+          "parts": [
+            {
+              "id": "diameter",
+              "label": "diameter",
+              "compare": "mm",
+              "anchors": [
+                "\\bdia(meter|metre)?s?\\b",
+                "Ø",
+                "व्यास"
+              ],
+              "range": [
+                100,
+                5000
+              ],
+              "exclude": "casing|liner|\\bbars?\\b|rebar|reinforcement|\\bpipes?\\b|bore ?holes?",
+              "value_pattern": "(?:(?:dia(?:meter|metre)?s?\\.?|Ø|व्यास)[^\\d\\n]{0,25}(?P<v1>\\d+(?:\\.\\d+)?\\s*(?:mm|cm|m|mtr|metres?|meters?)\\b))|(?P<v2>\\d+(?:\\.\\d+)?\\s*(?:mm|cm|m|mtr|metres?|meters?)\\.?\\s*(?:dia|Ø)(?:meter|metre)?)|(?P<v3>\\b\\d{3,4})\\s*(?:dia\\b|Ø|φ)|(?:\\bdia(?:meter|metre)?\\.?\\s*[:=-]?\\s*(?P<v4>\\d{3,4})\\b(?!\\s*(?:nos?|m|mtr|cm|piles?)\\b))|(?:\\bdia(?:meter|metre)?\\b[^\\d\\n]{0,40}:\\s*(?P<v5>\\d{3,4}\\s*mm)\\b)"
+            },
+            {
+              "id": "depth",
+              "label": "depth",
+              "compare": "mm",
+              "anchors": [
+                "\\bdepths?\\b",
+                "\\bdeep\\b",
+                "pile length",
+                "\\blength\\b",
+                "गहराई",
+                "\\blong\\b",
+                "\\bgehrai\\b",
+                "\\d\\s*(?:mm)?\\s*(?:dia\\w*|Ø)?\\s*(?:x|×)\\s*\\d"
+              ],
+              "range": [
+                1000,
+                150000
+              ],
+              "exclude": "casing|liner|water|excavat|(?<!below )(?<!from )(?<!to )cut[- ]?off|drain|trench|bore ?holes?|wall length|road|\\bwall\\b|building|\\bshed\\b",
+              "value_pattern": "(?:(?:depth|pile length|length|गहराई|gehrai)s?[^\\d\\n]{0,25}(?P<v1>\\d+(?:\\.\\d+)?\\s*(?:m|mtr|mtrs|metres?|meters?|ft|feet)\\b))|(?P<v2>\\d+(?:\\.\\d+)?\\s*(?:m|mtr|mtrs|metres?|meters?|ft|feet)\\.?\\s*(?:deep|depth|long|length|below (?:cut|ground|EGL|NGL)|from (?:cut|ground|EGL|NGL)))|(?:\\b\\d{3,4}\\s*(?:mm)?\\s*(?:dia\\w*|Ø)?\\s*(?:x|×|/|,|and)\\s*(?P<v3>\\d+(?:\\.\\d+)?\\s*(?:m|mtrs?|metres?|meters?)\\b))"
+            }
+          ],
+          "may_be_in": [
+            "boq",
+            "drawing",
+            "tender",
+            "soil"
+          ],
+          "hints": "\\bpil\\w*\\b.*\\d{3,4}\\s*mm|\\d{3,4}\\s*mm\\b.*\\bpil|\\bpil\\w*\\b.*\\b\\d{1,2}(?:\\.\\d+)?\\s*(?:m|mtrs?|metres?|meters?)\\b",
+          "workbook": [
+            {
+              "cell": "B8",
+              "text": "Dia Depth",
+              "change": "Written out: diameter and depth of the pile"
+            }
+          ]
+        },
+        {
+          "id": "piling.cut_off_level",
+          "label": "Cut-off level",
+          "category": "technical",
+          "kind": "value",
+          "compare": "mm",
+          "question": "Please confirm the pile cut-off level.",
+          "anchors": [
+            "cut[- ]?off( level)?",
+            "\\bCOL\\b"
+          ],
+          "value_pattern": "(?:cut[- ]?off(?: level)?|\\bCOL\\b)\\s*(?:\\|\\s*)?[^\\d+\\-(|\\n]{0,30}(?P<v1>\\(?[+-]?\\)?\\s*\\d+(?:\\.\\d+)?\\s*(?:mm|m|mtrs?|metres?|meters?)?\\b(?:\\s*(?:below|above)\\s*\\w+)?)",
+          "may_be_in": [
+            "boq",
+            "drawing",
+            "tender",
+            "soil"
+          ],
+          "exclude": "\\b(?:chipping|breaking|trimming|dressing)\\b",
+          "workbook": [
+            {
+              "cell": "B9",
+              "text": "Cut off Level"
+            }
+          ]
+        },
+        {
+          "id": "piling.duration",
+          "define": "duration",
+          "workbook": [
+            {
+              "cell": "B10",
+              "text": "Time Duration"
+            }
+          ]
+        },
+        {
+          "id": "piling.safe_load",
+          "label": "Safe load capacity of pile",
+          "category": "technical",
+          "kind": "value",
+          "compare": "tonne",
+          "question": "Please confirm the safe load capacity of the piles.",
+          "needs_in_soil": "\\bpiles?\\b",
+          "exclude": "\\bcranes?\\b|lifting|\\btest(ing|ed)?\\b|\\bSBC\\b|bearing capacity of soil|safe bearing|/\\s*(m2|sqm|sq\\.? ?m)|per sq",
+          "anchors": [
+            "(safe|design|working|pile|vertical|axial|load) (load|capacity|bearing)",
+            "load carrying",
+            "capacity of (the )?pile",
+            "\\bload on (?:each |the |one )?piles?\\b",
+            "\\bsafe (?:vertical|axial|compression) load\\b"
+          ],
+          "value_pattern": "(?:load|capacity)[^\\d\\n]{0,40}(?P<v1>(?:\\d+(?:\\.\\d+)?\\s*(?:to|-|–)\\s*)?\\d+(?:\\.\\d+)?\\s*(?:mt|tonnes?|tons?|t|kn)\\b)|(?P<v2>\\d+(?:\\.\\d+)?\\s*(?:mt|tonnes?|tons?|t|kn)\\b)[^\\d\\n]{0,20}(?:safe|design|working|capacity|load)",
+          "may_be_in": [
+            "boq",
+            "drawing",
+            "tender",
+            "soil"
+          ],
+          "hints": "\\b\\d+(?:\\.\\d+)?\\s*(?:t|mt|tons?|tonnes?|kn)\\b",
+          "workbook": [
+            {
+              "cell": "B13",
+              "text": "Safe Load Capacity",
+              "change": "\"of pile\" added"
+            }
+          ]
+        },
+        {
+          "id": "piling.dlp",
+          "label": "DLP (defect liability period)",
+          "category": "commercial",
+          "kind": "value",
+          "compare": "days",
+          "question": "Please confirm the defect liability period (DLP).",
+          "anchors": [
+            "\\bDLP\\b",
+            "defects? liability"
+          ],
+          "value_pattern": "(?:\\bDLP\\b|defects? liability)[^\\d\\n]{0,40}(?:\\d+\\s*(?:%|percent\\b|per cent\\b|pct\\b)[^\\d\\n]{0,10})?(?P<v1>\\d+\\s*(?:days?|weeks?|months?|years?))|(?P<v2>\\d+\\s*(?:days?|weeks?|months?|years?))\\s*(?:of\\s+)?(?:DLP|defects? liability)",
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bdefects?\\b|\\bliability\\b|\\bmaintenance period\\b",
+          "workbook": [
+            {
+              "cell": "B14",
+              "text": "DLP",
+              "change": "Abbreviation explained"
+            }
+          ]
+        },
+        {
+          "id": "piling.retention",
+          "label": "Retention",
+          "category": "commercial",
+          "kind": "value",
+          "compare": "percent",
+          "question": "Please confirm the retention percentage and when it is released.",
+          "anchors": [
+            "\\bretention\\b"
+          ],
+          "value_pattern": "(?:retention)[^\\d\\n]{0,40}(?P<v1>\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b|per cent\\b|pct\\b))|(?P<v2>\\d+(?:\\.\\d+)?\\s*(?:%|percent\\b|per cent\\b|pct\\b))\\s*(?:as\\s+)?retention|(?P<v3>(?:no|nil)\\s+retention|retention\\s*(?::|-|is)?\\s*(?:nil|none))",
+          "negative_is_answer": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bretn\\b|\\b(?:hold|held|holding) back\\b|\\bwith(?:hold|held)\\b|\\bkaat\\w*\\b",
+          "workbook": [
+            {
+              "cell": "B15",
+              "text": "Retantion",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "piling.payment_terms",
+          "define": "payment_terms",
+          "workbook": [
+            {
+              "cell": "B16",
+              "text": "Paymant Terms",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_of_work",
+          "define": "scope_of_work",
+          "workbook": [
+            {
+              "cell": "B17",
+              "text": "Scope of work"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_electricity_water",
+          "define": "scope_electricity_water",
+          "workbook": [
+            {
+              "cell": "B18",
+              "text": "Electricy and water",
+              "change": "Spelling, and \"Scope:\" added because it is 15.a under Scope of work"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_rmc",
+          "label": "Scope: RMC (ready-mix concrete)",
+          "scope_name": "RMC (ready-mix concrete)",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm whether RMC (ready-mix concrete) is in your scope or ours.",
+          "exclude": "concrete (pump|road|mixer)|grade of concrete",
+          "anchors": [
+            "\\bRMC\\b",
+            "ready[- ]?mix",
+            "\\bconcrete\\b"
+          ],
+          "may_be_in": [
+            "tender",
+            "scope_matrix",
+            "boq"
+          ],
+          "hints": "\\bconcrete\\b|\\bready[- ]?mix\\b|\\bcement\\b",
+          "workbook": [
+            {
+              "cell": "B19",
+              "text": "RMC",
+              "change": "Abbreviation explained, and \"Scope:\" added (15.b)"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_steel",
+          "label": "Scope: Steel",
+          "scope_name": "steel",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm whether steel is in your scope or ours.",
+          "exclude": "steel (plant|structure|casing|liner|works|city|limited|ltd|authority|company)|structural steel",
+          "anchors": [
+            "\\bsteel\\b",
+            "\\bTMT\\b",
+            "\\breinforcement\\b",
+            "\\brebars?\\b",
+            "\\bsariya\\b"
+          ],
+          "may_be_in": [
+            "tender",
+            "scope_matrix",
+            "boq"
+          ],
+          "hints": "\\brods?\\b|\\brebars?\\b|\\bsariya\\b|\\bTMT\\b|\\breinforcement\\b|\\bsteel\\b",
+          "workbook": [
+            {
+              "cell": "B20",
+              "text": "Steel",
+              "change": "\"Scope:\" added (15.c)"
+            }
+          ]
+        },
+        {
+          "id": "piling.muck_disposal",
+          "label": "Muck disposal: whose scope, disposal area and lead (within or outside the plant)",
+          "scope_name": "muck disposal",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm who will dispose of the muck, the disposal area, and the lead distance (within or outside the plant).",
+          "anchors": [
+            "\\bmuck\\b",
+            "\\bspoil\\b",
+            "disposal of (excavated|surplus)",
+            "(excavated|surplus) (earth|soil|material)",
+            "\\bmitti\\b.{0,20}\\bnikl"
+          ],
+          "parts": [
+            {
+              "id": "party",
+              "label": "whose scope",
+              "anchors": [
+                "\\bmuck\\b",
+                "\\bspoil\\b",
+                "disposal",
+                "(excavated|surplus) (earth|soil|material)",
+                "\\bmitti\\b"
+              ]
+            },
+            {
+              "id": "lead",
+              "label": "disposal area or lead",
+              "mention": true,
+              "anchors": [
+                "\\blead\\b",
+                "\\b(within|inside|outside)\\b.*\\b(plant|site|premises|campus|plot)\\b",
+                "\\bkms?\\b",
+                "dumping (yard|area|ground)",
+                "disposal (area|yard)",
+                "\\bsite ke (?:andar|bahar)\\b"
+              ]
+            }
+          ],
+          "separate_question": true,
+          "may_be_in": [
+            "tender",
+            "scope_matrix",
+            "boq"
+          ],
+          "hints": "\\b(?:excavated|bored|surplus|removed|dug) (?:earth|soil|material)\\b|\\bearth\\b|\\bmitti\\b|\\bspoils?\\b",
+          "workbook": [
+            {
+              "cell": "B21",
+              "text": "Muck Disposal Scope and area with lead (within plant/out of plan)",
+              "change": "Reworded. \"out of plan\" means \"outside the plant\" (confirmed)"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_site_office",
+          "define": "scope_site_office",
+          "workbook": [
+            {
+              "cell": "B22",
+              "text": "Site Office",
+              "change": "\"Scope:\" added (15.d)"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_labour_accommodation",
+          "define": "scope_labour_accommodation",
+          "workbook": [
+            {
+              "cell": "B23",
+              "text": "Labour Accomodation ",
+              "change": "Spelling, and \"Scope:\" added (15.e)"
+            }
+          ]
+        },
+        {
+          "id": "piling.scope_polymer_bentonite",
+          "label": "Scope: Polymer or bentonite",
+          "scope_name": "polymer or bentonite",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm whether polymer or bentonite is in your scope or ours.",
+          "anchors": [
+            "\\bpolymer\\b",
+            "\\bbentonite\\b"
+          ],
+          "may_be_in": [
+            "tender",
+            "scope_matrix",
+            "boq"
+          ],
+          "hints": "\\bdrilling fluid\\b|\\bslurry\\b",
+          "workbook": [
+            {
+              "cell": "B24",
+              "text": "Polymer/Bentonite",
+              "change": "\"Scope:\" added (15.f)"
+            }
+          ]
+        },
+        {
+          "id": "piling.casing_depth",
+          "label": "Casing depth",
+          "category": "technical",
+          "kind": "value",
+          "compare": "mm",
+          "question": "Please confirm the casing depth required.",
+          "needs_in_soil": "\\bpiles?\\b",
+          "anchors": [
+            "\\bcasing\\b",
+            "\\bliner\\b"
+          ],
+          "value_pattern": "(?:casing|liner)[^\\d\\n]{0,40}(?P<v1>(?:\\d+(?:\\.\\d+)?\\s*(?:to|-|–)\\s*)?\\d+(?:\\.\\d+)?\\s*(?:m|mtrs?|metres?|meters?|ft|feet)\\b)|(?P<v2>\\d+(?:\\.\\d+)?\\s*(?:m|mtrs?|metres?|meters?|ft|feet)\\b)[^\\d\\n]{0,15}(?:casing|liner)|(?P<v3>(?:no|without)\\s+(?:permanent\\s+|temporary\\s+)?casing|casing\\s+(?:is\\s+)?not\\s+required)",
+          "negative_is_answer": true,
+          "may_be_in": [
+            "boq",
+            "drawing",
+            "tender",
+            "soil"
+          ],
+          "hints": "\\bliners?\\b",
+          "workbook": [
+            {
+              "cell": "B25",
+              "text": "Casing Depth"
+            }
+          ]
+        },
+        {
+          "id": "piling.water_level",
+          "label": "Water level",
+          "category": "technical",
+          "kind": "value",
+          "compare": "mm",
+          "question": "Please confirm the ground water level at the site.",
+          "exclude": "water (supply|tank)|casing|\\bno (?:ground ?)?water\\b|\\bnot (?:been )?(?:encountered|found|struck|met|observed)\\b",
+          "anchors": [
+            "water (level|table)",
+            "\\bGWT?L?\\b",
+            "\\b(?:ground ?)?water\\s+(?:is|was|has been|table)?\\s*(?:struck|encountered|found|met|observed)\\b"
+          ],
+          "value_pattern": "(?:water (?:level|table)|(?:ground ?)?water\\s+(?:is|was|has been|table)?\\s*(?:struck|encountered|found|met|observed)|\\bGWT?L?\\b)[^\\d\\n]{0,45}(?P<v1>(?:\\d+(?:\\.\\d+)?\\s*(?:to|-|–)\\s*)?\\d+(?:\\.\\d+)?\\s*(?:m|mtrs?|metres?|meters?|ft|feet)\\b(?:\\s*(?:below|bgl|from)[^.;\\n]{0,25})?)",
+          "may_be_in": [
+            "soil",
+            "tender",
+            "drawing"
+          ],
+          "hints": "\\bwater\\b.{0,40}\\b(?:at|comes?|coming|struck|met)\\b.{0,20}\\d|\\bground ?water\\b",
+          "workbook": [
+            {
+              "cell": "B26",
+              "text": "Water Lelvel",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "piling.client_award",
+          "define": "client_award",
+          "workbook": [
+            {
+              "cell": "B27",
+              "text": "Have client got the job?",
+              "change": "Reworded, same meaning"
+            }
+          ]
+        },
+        {
+          "id": "piling.start_date",
+          "define": "start_date",
+          "workbook": [
+            {
+              "cell": "B28",
+              "text": "Work Start Date"
+            }
+          ]
+        },
+        {
+          "id": "piling.monsoon_period",
+          "label": "Monsoon period at the site",
+          "category": "operational",
+          "kind": "internal",
+          "visibility": "internal",
+          "question": "",
+          "anchors": [
+            "\\bmonsoon\\b",
+            "\\brainy\\b"
+          ],
+          "workbook": [
+            {
+              "cell": "D4",
+              "text": "Monsoon Period",
+              "change": "\"at the site\" added"
+            }
+          ]
+        },
+        {
+          "id": "piling.mobilisation",
+          "label": "Mobilization",
+          "category": "operational",
+          "kind": "internal",
+          "visibility": "internal",
+          "question": "",
+          "anchors": [
+            "\\bmobili[sz]ation\\b"
+          ],
+          "workbook": [
+            {
+              "cell": "D11",
+              "text": "Mobilazition",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "piling.machinery_rigs",
+          "label": "Machinery and rigs required",
+          "category": "operational",
+          "kind": "internal",
+          "visibility": "internal",
+          "question": "",
+          "anchors": [
+            "\\brigs?\\b",
+            "\\bmachinery\\b"
+          ],
+          "workbook": [
+            {
+              "cell": "D12",
+              "text": "Machineries/Rigs Requiments",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "piling.other_questions",
+          "label": "Other job-related questions",
+          "category": "operational",
+          "kind": "internal",
+          "visibility": "internal",
+          "question": "",
+          "anchors": [],
+          "workbook": [
+            {
+              "cell": "D27",
+              "text": "Other Job Related Questions "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civil",
+      "label": "Civil work",
+      "signals": [
+        "\\bcivil (works?|construction|contract(or)?|scope|package|job)\\b",
+        "\\bRCC\\b",
+        "\\bearthwork\\b",
+        "\\bbrick ?work\\b",
+        "\\b(compound|bound(?:a)?ry|retaining) wall?\\b",
+        "\\b(building|shed|warehouse|road|drain|culvert) (construction|works?)\\b",
+        "\\bconstruction of\\b",
+        "\\bplinth\\b",
+        "\\bequipment foundations?\\b",
+        "सिविल",
+        "\\bcivil kaam\\b",
+        "\\b(?:building|shed|school|godown|makaan) ?(?:banani|banana|banwana)\\b",
+        "\\b(?:plaster|brick walls?|block ?work|shuttering)\\b[^.;\\n]{0,80}\\b(?:floor\\w*|plaster|walls?|shuttering|beams?|drain|basis)\\b",
+        "\\bpile caps?\\b"
+      ],
+      "items": [
+        {
+          "id": "civil.location",
+          "define": "location",
+          "workbook": [
+            {
+              "cell": "B32",
+              "text": "Location ",
+              "change": "\"of project\" added"
+            }
+          ]
+        },
+        {
+          "id": "civil.boq",
+          "define": "boq",
+          "workbook": [
+            {
+              "cell": "B33",
+              "text": "BOQ"
+            }
+          ]
+        },
+        {
+          "id": "civil.emd",
+          "label": "EMD (earnest money deposit)",
+          "category": "commercial",
+          "kind": "value",
+          "question": "Please confirm the EMD (earnest money deposit) amount and its form.",
+          "anchors": [
+            "\\bEMD\\b",
+            "earnest money",
+            "bid security"
+          ],
+          "value_pattern": "(?:\\bEMD\\b|earnest money(?: deposit)?|bid security)[^\\d\\n]{0,40}(?P<v1>(?:(?:rs\\.?|inr|₹)\\s*)?\\d[\\d,]*(?:\\.\\d+)?\\s*(?:lakhs?|lacs?|crores?|cr|%|/-)?)|(?P<v2>(?:no|nil)\\s+(?:EMD|earnest money)|(?:EMD|earnest money(?: deposit)?|bid security)\\s*(?:is\\s*)?(?::|-)?\\s*(?:nil|not (?:required|applicable)|exempted))",
+          "negative_is_answer": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bdeposit\\b|\\bearnest\\b|\\bbid security\\b",
+          "workbook": [
+            {
+              "cell": "B34",
+              "text": "EMD",
+              "change": "Abbreviation explained"
+            }
+          ]
+        },
+        {
+          "id": "civil.duration",
+          "define": "duration",
+          "workbook": [
+            {
+              "cell": "B35",
+              "text": "Time Duration"
+            },
+            {
+              "cell": "B37",
+              "text": "Time Duration"
+            }
+          ]
+        },
+        {
+          "id": "civil.scope_matrix",
+          "label": "Scope matrix",
+          "category": "documentation",
+          "kind": "document",
+          "document_type": "scope_matrix",
+          "question": "Please share the scope matrix showing what each side provides.",
+          "anchors": [
+            "scope matrix",
+            "responsibility matrix",
+            "division of (scope|responsibilit)",
+            "scope split"
+          ],
+          "markers": [
+            "(scope|responsibility) matrix|division of (scope|responsibilit)",
+            "\\b(client|owner|employer)\\b",
+            "\\bcontractor\\b",
+            "\\b(electricity|power|water)\\b",
+            "\\b(steel|cement|concrete|rmc)\\b",
+            "\\bmain contractor\\s*\\|\\s*sub-?\\s?contractor\\b|\\b(?:client|owner|employer)('s)?( scope)?\\s*\\|[^|\\n]{0,10}\\b(?:sub-?)?contractor\\b"
+          ],
+          "min_markers": 4,
+          "may_be_in": [
+            "tender"
+          ],
+          "workbook": [
+            {
+              "cell": "B36",
+              "text": "Scope Matrix"
+            }
+          ]
+        },
+        {
+          "id": "civil.payment_terms",
+          "define": "payment_terms",
+          "workbook": [
+            {
+              "cell": "B38",
+              "text": "Payment Terms"
+            }
+          ]
+        },
+        {
+          "id": "civil.site_visit",
+          "label": "Site visit",
+          "category": "operational",
+          "kind": "text",
+          "question": "Please suggest a suitable date for a site visit and the contact person at site.",
+          "anchors": [
+            "site (visit|inspection)",
+            "visit (the |our )?(site|plant|location)",
+            "\\b(?:see|visit|inspect)\\b[^.;\\n]{0,12}\\bsite\\b",
+            "\\bsite\\b[^.;\\n]{0,15}\\bdekh"
+          ],
+          "value_pattern": "(?P<v1>(?:site (?:visit|inspection)|(?:visit|see|inspect) (?:the |our )?(?:site|plant|location)|site (?:zaroor |jaroor )?dekh\\w*)[^.;\\n]{0,60}(?:\\d{1,2}[./-]\\d{1,2}|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|any (?:working )?day|kisi bhi din|mandatory|compulsory|between|\\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\\b|contact)[^.;\\n]{0,60})",
+          "may_be_in": [
+            "tender"
+          ],
+          "hints": "\\b(?:come|visit|see)\\b.{0,40}\\bsite\\b|\\bsite\\b.{0,60}\\b(?:come|visit|see)\\b",
+          "workbook": [
+            {
+              "cell": "B39",
+              "text": "Site Visit"
+            }
+          ]
+        },
+        {
+          "id": "civil.drawings",
+          "label": "Drawings and layout",
+          "category": "documentation",
+          "kind": "document",
+          "document_type": "drawing",
+          "question": "Please share the drawings and site layout.",
+          "anchors": [
+            "\\bdrawings?\\b",
+            "\\blayout\\b",
+            "\\bdrgs?\\b",
+            "\\bGA plan\\b"
+          ],
+          "markers": [
+            "\\b(drg|dwg|drawing)\\.?\\s*(no|number|title)",
+            "\\bscale\\b",
+            "\\brev(ision)?\\b",
+            "\\b(layout|plan|section|elevation)\\b",
+            "\\bsheet\\s*(no|size|\\d)",
+            "all dimensions|\\bdimensions? (are )?in\\b",
+            "\\b(checked|approved|drawn) by\\b",
+            "\\bsketch\\b",
+            "\\bdim(?:ensions?)?\\b.{0,20}\\bmm\\b",
+            "\\bnot to scale\\b|\\bNTS\\b"
+          ],
+          "min_markers": 3,
+          "may_be_in": [
+            "tender"
+          ],
+          "workbook": [
+            {
+              "cell": "B40",
+              "text": "Drawing and LAyout",
+              "change": "Plural"
+            }
+          ]
+        },
+        {
+          "id": "civil.clarity_meeting",
+          "label": "Meeting for clarity",
+          "category": "operational",
+          "kind": "text",
+          "question": "Please suggest a suitable date and time for a meeting to clarify the requirements.",
+          "anchors": [
+            "\\bmeeting\\b",
+            "pre-?bid",
+            "discussion (on|at|with)",
+            "\\b(video|conference) call\\b",
+            "\\bclear\\b[^.;\\n]{0,15}\\bdoubts?\\b",
+            "\\bcome to our\\b[^.;\\n]{0,20}\\boffice\\b"
+          ],
+          "value_pattern": "(?P<v1>(?:meeting|pre-?bid|discussion|come to our|(?:video|conference) call)[^.;\\n]{0,60}(?:\\d{1,2}[./-]\\d{1,2}|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\\b|not required)[^.;\\n]{0,60})",
+          "negative_is_answer": true,
+          "may_be_in": [
+            "tender"
+          ],
+          "hints": "\\bmeet(?:ing)?\\b|\\bsit with\\b|\\bdiscussion\\b|\\bclear (?:all )?your doubts\\b",
+          "workbook": [
+            {
+              "cell": "B41",
+              "text": "Meeting For Clarity"
+            }
+          ]
+        },
+        {
+          "id": "civil.scope_of_work",
+          "define": "scope_of_work",
+          "workbook": [
+            {
+              "cell": "B42",
+              "text": "Scope of work"
+            }
+          ]
+        },
+        {
+          "id": "civil.scope_electricity_water",
+          "define": "scope_electricity_water",
+          "workbook": [
+            {
+              "cell": "B43",
+              "text": "Electricy and water",
+              "change": "Spelling, and \"Scope:\" added (11.a)"
+            }
+          ]
+        },
+        {
+          "id": "civil.scope_site_office",
+          "define": "scope_site_office",
+          "workbook": [
+            {
+              "cell": "B44",
+              "text": "Site Office",
+              "change": "\"Scope:\" added (11.b)"
+            }
+          ]
+        },
+        {
+          "id": "civil.scope_labour_accommodation",
+          "define": "scope_labour_accommodation",
+          "workbook": [
+            {
+              "cell": "B45",
+              "text": "Labour Accomodation ",
+              "change": "Spelling, and \"Scope:\" added (11.c)"
+            }
+          ]
+        },
+        {
+          "id": "civil.client_award",
+          "define": "client_award",
+          "workbook": [
+            {
+              "cell": "B46",
+              "text": "Have client got the job?",
+              "change": "Reworded, same meaning"
+            }
+          ]
+        },
+        {
+          "id": "civil.start_date",
+          "define": "start_date",
+          "workbook": [
+            {
+              "cell": "B47",
+              "text": "Work Start Date"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hiring",
+      "label": "Hiring",
+      "signals": [
+        "\\b(hire|hiring|rental|rentals|rent|lease)\\b",
+        "किराए|किराये",
+        "\\b(?:mahin[ae]|haft[ae]|din) ke liye\\b",
+        "\\bbhad[ae]\\b|\\bkiraa?y[ae]\\b",
+        "\\b(?:rates?|charges?) per (?:day|hour|month|shift)\\b",
+        "\\bon bhada\\b"
+      ],
+      "items": [
+        {
+          "id": "hiring.machinery_required",
+          "label": "Machinery required",
+          "category": "technical",
+          "kind": "value",
+          "question": "Please confirm the type, capacity and number of machines you need.",
+          "anchors": [
+            "\\b(rigs?|cranes?|excavators?|poclain|jcb|backhoes?|hydra|dozers?|loaders?|rollers?|compressors?|generators?|dg sets?|tippers?|transit mixers?|concrete pumps?|boom placers?|batching plants?|machines?|machinery|equipment|vibro hammers?)\\b",
+            "मशीन|क्रेन|रिग"
+          ],
+          "value_pattern": "(?P<v1>(?:\\b(?:\\d+|one|two|three|four|five|a|an)\\s*(?:nos?\\.?|numbers?)?\\s*(?:of\\s+)?)?(?:\\b(?!(?:for|of|on|to|hire|hiring|rental|need|needs|require|required|requires|quote|quotation|offer|please|kindly|submit|your|our|we|i|is|are|the|and|with|by|from|in|at|send|rates?|following|have|want|provide|supply|give)\\b)[\\w./-]+\\s+){0,4}?\\b(?:rigs?|cranes?|excavators?|poclain|jcb|backhoes?|hydra|dozers?|loaders?|rollers?|compressors?|generators?|dg sets?|tippers?|transit mixers?|concrete pumps?|boom placers?|batching plants?|vibro hammers?)\\b(?:\\s*\\([^)\\n]{1,40}\\))?)",
+          "may_be_in": [
+            "tender",
+            "boq"
+          ],
+          "hints": "\\b(?:cranes?|rigs?|excavators?|rollers?|compactors?|graders?|tippers?|hammers?|jcb|poclain|hydra|dozers?|loaders?|machines?)\\b",
+          "workbook": [
+            {
+              "cell": "B50",
+              "text": "What machiny is required",
+              "change": "Reworded, same meaning"
+            }
+          ]
+        },
+        {
+          "id": "hiring.location",
+          "define": "location",
+          "workbook": [
+            {
+              "cell": "B52",
+              "text": "Location",
+              "change": "\"of project\" added"
+            }
+          ]
+        },
+        {
+          "id": "hiring.hire_period",
+          "label": "Hire period",
+          "category": "commercial",
+          "kind": "value",
+          "compare": "days",
+          "question": "Please confirm the hire period.",
+          "exclude": "payment|\\bpaid\\b|credit|invoice|\\bbills?\\b|notice|liability|mobili[sz]|deliver|valid|working days|advance|deposit|older|experience|last",
+          "anchors": [
+            "\\b(hire|hiring|rental|rent)\\b.*\\b(period|for|duration)\\b",
+            "\\bperiod\\b",
+            "\\bduration\\b",
+            "\\bfor\\b.{0,20}\\b(days?|weeks?|months?|years?)\\b",
+            "minimum (hire|period)",
+            "^\\W*(?:approx\\.?|about|around|for)?\\s*(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|thirty)\\s*(?:(?:to|-)\\s*\\d+\\s*)?(?:weeks?|months?)\\b",
+            "\\b(?:days?|weeks?|months?) (?:firm|approx)",
+            "\\bmahin[ae] ke liye\\b"
+          ],
+          "value_pattern": "(?P<v1>(?:(?:\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|thirty)|ek|do|teen|chaa?r|paanch)\\s*(?:days?|weeks?|months?|years?|din|haft[ae]|mahin[ae]))\\b(?!\\s*(?:per|a|in a|/)\\s*(?:week|month)|\\s*(?:credit|from (?:the )?(?:date of )?(?:bill|invoice)|after|of (?:bill|invoice)|working))",
+          "may_be_in": [
+            "tender"
+          ],
+          "hints": "\\b\\d+\\s*-?\\s*(?:days?|weeks?|months?|mahin[ae]|din)\\b|\\bhalf months?\\b",
+          "workbook": [
+            {
+              "cell": "B53",
+              "text": "Time Period",
+              "change": "Reworded: the period of hire"
+            }
+          ]
+        },
+        {
+          "id": "hiring.terms_conditions",
+          "label": "Terms and conditions",
+          "category": "commercial",
+          "kind": "text",
+          "question": "Please share your terms and conditions for the hire.",
+          "anchors": [
+            "terms (and|&) conditions",
+            "\\bT\\s?&\\s?C\\b",
+            "hire (terms|agreement)"
+          ],
+          "value_pattern": "(?:terms (?:and|&) conditions|T\\s?&\\s?C|hire (?:terms|agreement))\\s*(?:are|is|:|-|–)*\\s*(?P<v1>[^.;\\n]{10,200})|(?P<v2>terms (?:and|&) conditions (?:for|of) (?:the )?(?:hire|hiring|rental|contract)[^.;\\n]{0,100})",
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "exclude": "\\b(?:attached|enclosed|herewith|annexed|your|need|share|send|as usual)\\b",
+          "hints": "\\bconditions?\\b|\\bterms\\b|\\bagreement\\b",
+          "workbook": [
+            {
+              "cell": "B54",
+              "text": "Terms & Conditon",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "hiring.shift",
+          "label": "Shift: single, double or flexible",
+          "category": "operational",
+          "kind": "value",
+          "compare": "choice",
+          "question": "Please confirm whether the machine will work in a single, double or flexible shift.",
+          "anchors": [
+            "\\bshifts?\\b",
+            "\\b\\d+\\s*(hours?|hrs?)\\b",
+            "round the clock",
+            "शिफ्ट"
+          ],
+          "value_pattern": "(?P<v1>(?:single|double|flexible|day|night|two|one|general|both|dono|1|2)[- ]?shifts?|shifts?\\b[^.;\\n\\d]{0,20}\\b(?:single|double|flexible|two|one)\\b(?: or (?:single|double|flexible))?|round the clock|24\\s*(?:x|/)\\s*7|\\d+\\s*(?:hours?|hrs?)\\s*(?:per day|a day|/\\s*day|shift|per shift|daily))",
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "exclude": "\\b(?:rates?|charges?) (?:for|of|per|on)\\b",
+          "hints": "\\b\\d{1,2}\\s*(?:am|pm)\\b|\\bmorning\\b|\\bsubah\\b|\\b(?:day|night) time\\b|\\bday or night\\b|\\bshifts?\\b",
+          "workbook": [
+            {
+              "cell": "B55",
+              "text": "Shift - Double / Single / Flexible",
+              "change": "Order changed"
+            }
+          ]
+        },
+        {
+          "id": "hiring.payment_terms",
+          "define": "payment_terms",
+          "workbook": [
+            {
+              "cell": "B56",
+              "text": "Payment Terms"
+            }
+          ]
+        },
+        {
+          "id": "hiring.mob_demob_charges",
+          "label": "Mobilization and demobilization charges",
+          "scope_name": "mobilization and demobilization",
+          "category": "commercial",
+          "kind": "scope",
+          "question": "Please confirm who will bear the mobilization and demobilization charges.",
+          "anchors": [
+            "(de)?-?mobili[sz]ation",
+            "\\bmob\\b",
+            "\\bdemob\\b",
+            "transport(ation)? (charges|cost)",
+            "\\bto and fro\\b",
+            "\\bde-?mob\\b"
+          ],
+          "separate_question": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "parts": [
+            {
+              "id": "mob",
+              "label": "mobilization",
+              "anchors": [
+                "(?<!de)(?<!de-)mobili[sz]ation",
+                "(?<!de)(?<!de-)\\bmob\\b",
+                "\\bto and fro\\b",
+                "transport(ation)? (charges|cost)"
+              ]
+            },
+            {
+              "id": "demob",
+              "label": "demobilization",
+              "anchors": [
+                "\\bde-?mobili[sz]ation",
+                "\\bde-?mob\\b",
+                "\\bto and fro\\b",
+                "transport(ation)? (charges|cost)"
+              ]
+            }
+          ],
+          "hints": "\\btranspo?rt?\\w*\\b|\\bbringing\\b|\\btaking back\\b|\\bto (?:and|n|&) fro\\b|\\blaane\\b|\\bwapsi\\b|\\bmobili[sz]ation\\b",
+          "workbook": [
+            {
+              "cell": "B57",
+              "text": "Mob and Demob charges",
+              "change": "Abbreviations written out"
+            }
+          ]
+        },
+        {
+          "id": "hiring.accommodation_travel",
+          "label": "Accommodation and travel",
+          "scope_name": "operator accommodation and travel",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm who will arrange accommodation and travel for the operators.",
+          "exclude": "labou?r (camp|colony)",
+          "anchors": [
+            "accomm?odation",
+            "\\btravel(ling)?\\b",
+            "\\blodging\\b",
+            "\\bstay\\b",
+            "\\bconveyance\\b",
+            "\\brehna\\b",
+            "\\baana jana\\b"
+          ],
+          "parts": [
+            {
+              "id": "accommodation",
+              "label": "accommodation",
+              "anchors": [
+                "accomm?odation",
+                "\\blodging\\b",
+                "\\bstay\\b",
+                "\\brehna\\b"
+              ]
+            },
+            {
+              "id": "travel",
+              "label": "travel",
+              "anchors": [
+                "\\btravel(ling)?\\b",
+                "\\bconveyance\\b",
+                "\\baana jana\\b",
+                "\\bpick ?up\\b"
+              ]
+            }
+          ],
+          "separate_question": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bstay\\b|\\brooms?\\b|\\bquarters\\b|\\bcamps?\\b|\\brahenge\\b|\\blodging\\b|\\bsleep\\b|\\bbus\\b|\\bpickup\\b|\\bconveyance\\b",
+          "workbook": [
+            {
+              "cell": "B58",
+              "text": "Accommodation and travel"
+            }
+          ]
+        },
+        {
+          "id": "hiring.food",
+          "label": "Food",
+          "scope_name": "operator food",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm who will provide food for the operators.",
+          "anchors": [
+            "\\bfood(ing)?\\b",
+            "\\bmeals?\\b",
+            "\\bcanteen\\b",
+            "\\bboarding\\b",
+            "\\bkhana\\b"
+          ],
+          "separate_question": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bfood\\b|\\bcook\\b|\\bmess\\b|\\beat\\b|\\bkhana\\b|\\bmeals?\\b",
+          "workbook": [
+            {
+              "cell": "B59",
+              "text": "Food"
+            }
+          ]
+        },
+        {
+          "id": "hiring.working_days",
+          "label": "Number of working days",
+          "category": "operational",
+          "kind": "value",
+          "compare": "count",
+          "question": "Please confirm the number of working days per month.",
+          "anchors": [
+            "working days?",
+            "days? (per|a|in a|/) ?(week|month)",
+            "weekly off"
+          ],
+          "value_pattern": "(?P<v1>\\d+\\s*(?:working\\s+)?days?\\s*(?:per|a|in a|/)\\s*(?:week|month))|(?:working days?\\s*(?:is|are|:|-|–)?\\s*(?P<v2>\\d+(?:\\s*(?:per|a|/)\\s*(?:week|month))?))|(?P<v3>\\d+\\s*working\\s+days?)",
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bsundays?\\b|\\bdays? (?:in|of|a|per) (?:a |the )?month\\b|\\ball days\\b|\\bdin ka mahina\\b",
+          "workbook": [
+            {
+              "cell": "B60",
+              "text": "How many days of working",
+              "change": "Reworded, same meaning"
+            }
+          ]
+        },
+        {
+          "id": "hiring.ppe",
+          "label": "PPE",
+          "scope_name": "PPE",
+          "category": "operational",
+          "kind": "scope",
+          "question": "Please confirm who will provide PPE and any site-specific PPE requirements.",
+          "anchors": [
+            "\\bPPEs?\\b",
+            "safety (gear|equipment|shoes|helmets?)",
+            "personal protective"
+          ],
+          "separate_question": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bhelmets?\\b|\\bsafety (?:shoes|items|belts?|gear)\\b",
+          "workbook": [
+            {
+              "cell": "B61",
+              "text": "PEE",
+              "change": "Means PPE, personal protective equipment (confirmed)"
+            }
+          ]
+        },
+        {
+          "id": "hiring.fuel_criteria",
+          "label": "Fuel consumption criteria",
+          "category": "commercial",
+          "kind": "scope",
+          "scope_name": "fuel",
+          "question": "Please confirm who will supply fuel and the consumption norm you will follow.",
+          "anchors": [
+            "\\bfuel\\b",
+            "\\bdiesel\\b",
+            "\\bHSD\\b"
+          ],
+          "separate_question": true,
+          "may_be_in": [
+            "tender",
+            "terms"
+          ],
+          "hints": "\\bdiesel\\b|\\bHSD\\b|\\bfuel\\b|\\bbunk\\b",
+          "workbook": [
+            {
+              "cell": "B62",
+              "text": "Fule Consumption Creteria",
+              "change": "Spelling"
+            }
+          ]
+        },
+        {
+          "id": "hiring.machine_availability",
+          "label": "Our machine availability",
+          "category": "operational",
+          "kind": "internal",
+          "visibility": "internal",
+          "question": "",
+          "anchors": [
+            "\\bavailab(le|ility)\\b"
+          ],
+          "workbook": [
+            {
+              "cell": "B51",
+              "text": "our Avalablity",
+              "change": "Spelling, and \"machine\" added"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "items": [
+        "piling.scope_of_work",
+        "piling.scope_electricity_water",
+        "piling.scope_rmc",
+        "piling.scope_steel",
+        "piling.scope_site_office",
+        "piling.scope_labour_accommodation",
+        "piling.scope_polymer_bentonite"
+      ],
+      "issue": "overlap",
+      "note": "'Scope of work' also covers the separate scope items. Both are kept; the scope items are asked as one combined question."
+    },
+    {
+      "items": [
+        "civil.scope_matrix",
+        "civil.scope_of_work",
+        "civil.scope_electricity_water",
+        "civil.scope_site_office",
+        "civil.scope_labour_accommodation"
+      ],
+      "issue": "overlap",
+      "note": "A scope matrix would answer the other scope items. All are kept."
+    },
+    {
+      "items": [
+        "hiring.hire_period",
+        "hiring.working_days"
+      ],
+      "issue": "ambiguous",
+      "note": "'Number of working days' could mean days per month or total days. It is asked as days per month; 'Hire period' covers the total."
+    },
+    {
+      "items": [
+        "hiring.terms_conditions",
+        "hiring.payment_terms"
+      ],
+      "issue": "overlap",
+      "note": "Payment terms are usually part of terms and conditions. Both are kept."
+    },
+    {
+      "items": [
+        "piling.mobilisation",
+        "hiring.mob_demob_charges"
+      ],
+      "issue": "inconsistent",
+      "note": "Mobilization is an internal check for piling but a customer question for hiring. Both follow the source."
+    },
+    {
+      "items": [
+        "piling.machinery_rigs",
+        "hiring.machinery_required"
+      ],
+      "issue": "inconsistent",
+      "note": "Machinery is an internal check for piling but a customer question for hiring. Both follow the source."
+    },
+    {
+      "items": [
+        "piling.qualification_criteria"
+      ],
+      "issue": "ambiguous",
+      "note": "The source does not say whose criteria. It is asked as the customer's criteria for contractors."
+    },
+    {
+      "items": [
+        "piling.diameter_depth",
+        "piling.muck_disposal",
+        "hiring.accommodation_travel",
+        "piling.scope_electricity_water",
+        "civil.scope_electricity_water"
+      ],
+      "issue": "compound",
+      "note": "One line in the source asks for two or more facts. Each part must be answered before the item counts as found."
+    },
+    {
+      "items": [
+        "civil.site_visit",
+        "civil.clarity_meeting"
+      ],
+      "issue": "ambiguous",
+      "note": "These are actions rather than facts. They count as found only when the customer gives a date, a contact or a clear statement."
+    },
+    {
+      "items": [
+        "piling.other_questions"
+      ],
+      "issue": "not checkable",
+      "note": "An open reminder for the team. It always stays 'Not checked'."
+    },
+    {
+      "items": [
+        "piling.location",
+        "civil.location",
+        "hiring.location",
+        "piling.boq",
+        "civil.boq",
+        "piling.duration",
+        "civil.duration",
+        "piling.payment_terms",
+        "civil.payment_terms",
+        "hiring.payment_terms",
+        "piling.client_award",
+        "civil.client_award",
+        "piling.start_date",
+        "civil.start_date"
+      ],
+      "issue": "repeated",
+      "note": "The same item appears in more than one checklist. Each keeps its own ID, and a shared question is asked once."
+    },
+    {
+      "items": [
+        "civil.duration"
+      ],
+      "issue": "duplicate",
+      "note": "'Time Duration' is in the civil section twice (B35, no. 4, and B37, no. 6). Confirmed: both rows are this one item."
+    },
+    {
+      "items": [
+        "hiring.machine_availability"
+      ],
+      "issue": "inconsistent",
+      "note": "The workbook has 'our Avalablity' in the column 'Check if available' (B51), not in 'Find out'. Confirmed: it is for our own team, so it is internal."
+    },
+    {
+      "items": [
+        "piling.muck_disposal",
+        "piling.scope_site_office"
+      ],
+      "issue": "numbering",
+      "note": "Both rows are numbered 15.d in the workbook."
+    },
+    {
+      "items": [
+        "piling.casing_depth",
+        "piling.water_level",
+        "piling.client_award",
+        "piling.start_date",
+        "civil.client_award",
+        "civil.start_date"
+      ],
+      "issue": "grouping",
+      "note": "The workbook numbers these under 'Scope of work' (15.g to 15.j, 11.d and 11.e), although they are not about who provides something. They are asked as separate questions."
+    },
+    {
+      "items": [
+        "piling.client_award",
+        "piling.other_questions"
+      ],
+      "issue": "shared row",
+      "note": "Row 27 has a customer item in column B and a team item in column D. They are separate items."
+    }
+  ]
+}
